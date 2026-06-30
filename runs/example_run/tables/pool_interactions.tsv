@@ -1,0 +1,509 @@
+primer_a	primer_b	amplicon_a	amplicon_b	pool_a	pool_b	same_pool	heterodimer_tm	end_complementarity_tm	conflict	reasons
+Amplicon_001_F	Amplicon_002_F	Amplicon_001	Amplicon_002	Pool_3	Pool_4	False	0.0	0.0	True	overlapping_amplicons,shared_primer_sequence
+Amplicon_001_F	Amplicon_002_R	Amplicon_001	Amplicon_002	Pool_3	Pool_4	False	0.0	0.0	True	overlapping_amplicons,shared_primer_sequence
+Amplicon_001_R	Amplicon_002_F	Amplicon_001	Amplicon_002	Pool_3	Pool_4	False	0.0	0.0	True	overlapping_amplicons,shared_primer_sequence
+Amplicon_001_R	Amplicon_002_R	Amplicon_001	Amplicon_002	Pool_3	Pool_4	False	4.675114712990251	0.0	True	overlapping_amplicons,shared_primer_sequence
+Amplicon_001_F	Amplicon_003_F	Amplicon_001	Amplicon_003	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_001_F	Amplicon_003_R	Amplicon_001	Amplicon_003	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_001_R	Amplicon_003_F	Amplicon_001	Amplicon_003	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_001_R	Amplicon_003_R	Amplicon_001	Amplicon_003	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_001_F	Amplicon_004_F	Amplicon_001	Amplicon_004	Pool_3	Pool_1	False	11.030432593153535	11.030432593153535	True	overlapping_amplicons
+Amplicon_001_F	Amplicon_004_R	Amplicon_001	Amplicon_004	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_001_R	Amplicon_004_F	Amplicon_001	Amplicon_004	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_001_R	Amplicon_004_R	Amplicon_001	Amplicon_004	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_001_F	Amplicon_005_F	Amplicon_001	Amplicon_005	Pool_3	Pool_3	True	4.371734666607267	4.371734666607267	False	
+Amplicon_001_F	Amplicon_005_R	Amplicon_001	Amplicon_005	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_005_F	Amplicon_001	Amplicon_005	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_005_R	Amplicon_001	Amplicon_005	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_008_F	Amplicon_001	Amplicon_008	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_008_R	Amplicon_001	Amplicon_008	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_008_F	Amplicon_001	Amplicon_008	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_008_R	Amplicon_001	Amplicon_008	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_011_F	Amplicon_001	Amplicon_011	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_011_R	Amplicon_001	Amplicon_011	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_011_F	Amplicon_001	Amplicon_011	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_011_R	Amplicon_001	Amplicon_011	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_014_F	Amplicon_001	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_014_R	Amplicon_001	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_014_F	Amplicon_001	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_014_R	Amplicon_001	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_017_F	Amplicon_001	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_017_R	Amplicon_001	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_017_F	Amplicon_001	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_017_R	Amplicon_001	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_020_F	Amplicon_001	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_020_R	Amplicon_001	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_020_F	Amplicon_001	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_020_R	Amplicon_001	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_023_F	Amplicon_001	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_F	Amplicon_023_R	Amplicon_001	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_023_F	Amplicon_001	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_001_R	Amplicon_023_R	Amplicon_001	Amplicon_023	Pool_3	Pool_3	True	27.621998938663808	20.107622003338008	False	
+Amplicon_002_F	Amplicon_003_F	Amplicon_002	Amplicon_003	Pool_4	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_002_F	Amplicon_003_R	Amplicon_002	Amplicon_003	Pool_4	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_002_R	Amplicon_003_F	Amplicon_002	Amplicon_003	Pool_4	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_002_R	Amplicon_003_R	Amplicon_002	Amplicon_003	Pool_4	Pool_2	False	3.9932992828368015	0.0	True	overlapping_amplicons
+Amplicon_002_F	Amplicon_004_F	Amplicon_002	Amplicon_004	Pool_4	Pool_1	False	11.030432593153535	11.030432593153535	True	overlapping_amplicons
+Amplicon_002_F	Amplicon_004_R	Amplicon_002	Amplicon_004	Pool_4	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_002_R	Amplicon_004_F	Amplicon_002	Amplicon_004	Pool_4	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_002_R	Amplicon_004_R	Amplicon_002	Amplicon_004	Pool_4	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_002_F	Amplicon_025_F	Amplicon_002	Amplicon_025	Pool_4	Pool_4	True	0.0	0.0	False	
+Amplicon_002_F	Amplicon_025_R	Amplicon_002	Amplicon_025	Pool_4	Pool_4	True	0.0	0.0	False	
+Amplicon_002_R	Amplicon_025_F	Amplicon_002	Amplicon_025	Pool_4	Pool_4	True	5.025947158597546	0.0	False	
+Amplicon_002_R	Amplicon_025_R	Amplicon_002	Amplicon_025	Pool_4	Pool_4	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_004_F	Amplicon_003	Amplicon_004	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_003_F	Amplicon_004_R	Amplicon_003	Amplicon_004	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_003_R	Amplicon_004_F	Amplicon_003	Amplicon_004	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_003_R	Amplicon_004_R	Amplicon_003	Amplicon_004	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_003_F	Amplicon_005_F	Amplicon_003	Amplicon_005	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_003_F	Amplicon_005_R	Amplicon_003	Amplicon_005	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_003_R	Amplicon_005_F	Amplicon_003	Amplicon_005	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_003_R	Amplicon_005_R	Amplicon_003	Amplicon_005	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_003_F	Amplicon_006_F	Amplicon_003	Amplicon_006	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_006_R	Amplicon_003	Amplicon_006	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_006_F	Amplicon_003	Amplicon_006	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_006_R	Amplicon_003	Amplicon_006	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_009_F	Amplicon_003	Amplicon_009	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_009_R	Amplicon_003	Amplicon_009	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_009_F	Amplicon_003	Amplicon_009	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_009_R	Amplicon_003	Amplicon_009	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_012_F	Amplicon_003	Amplicon_012	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_012_R	Amplicon_003	Amplicon_012	Pool_2	Pool_2	True	17.159075648872715	0.0	False	
+Amplicon_003_R	Amplicon_012_F	Amplicon_003	Amplicon_012	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_012_R	Amplicon_003	Amplicon_012	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_015_F	Amplicon_003	Amplicon_015	Pool_2	Pool_2	True	10.076331947304936	0.0	False	
+Amplicon_003_F	Amplicon_015_R	Amplicon_003	Amplicon_015	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_015_F	Amplicon_003	Amplicon_015	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_015_R	Amplicon_003	Amplicon_015	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_018_F	Amplicon_003	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_018_R	Amplicon_003	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_018_F	Amplicon_003	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_018_R	Amplicon_003	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_021_F	Amplicon_003	Amplicon_021	Pool_2	Pool_2	True	10.625618924765888	7.31221665030921	False	
+Amplicon_003_F	Amplicon_021_R	Amplicon_003	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_021_F	Amplicon_003	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_021_R	Amplicon_003	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_024_F	Amplicon_003	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_F	Amplicon_024_R	Amplicon_003	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_003_R	Amplicon_024_F	Amplicon_003	Amplicon_024	Pool_2	Pool_2	True	2.9339632847610346	7.647424603629418	False	
+Amplicon_003_R	Amplicon_024_R	Amplicon_003	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_004_F	Amplicon_005_F	Amplicon_004	Amplicon_005	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_004_F	Amplicon_005_R	Amplicon_004	Amplicon_005	Pool_1	Pool_3	False	23.579312043460902	21.439188320223195	True	overlapping_amplicons
+Amplicon_004_R	Amplicon_005_F	Amplicon_004	Amplicon_005	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_004_R	Amplicon_005_R	Amplicon_004	Amplicon_005	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_004_F	Amplicon_006_F	Amplicon_004	Amplicon_006	Pool_1	Pool_2	False	6.383461724786287	0.0	True	overlapping_amplicons
+Amplicon_004_F	Amplicon_006_R	Amplicon_004	Amplicon_006	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_004_R	Amplicon_006_F	Amplicon_004	Amplicon_006	Pool_1	Pool_2	False	17.03380345564682	0.0	True	overlapping_amplicons
+Amplicon_004_R	Amplicon_006_R	Amplicon_004	Amplicon_006	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_004_F	Amplicon_007_F	Amplicon_004	Amplicon_007	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_F	Amplicon_007_R	Amplicon_004	Amplicon_007	Pool_1	Pool_1	True	16.387311905948195	0.08251760729109492	False	
+Amplicon_004_R	Amplicon_007_F	Amplicon_004	Amplicon_007	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_R	Amplicon_007_R	Amplicon_004	Amplicon_007	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_F	Amplicon_010_F	Amplicon_004	Amplicon_010	Pool_1	Pool_1	True	5.979756352736786	0.0	False	
+Amplicon_004_F	Amplicon_010_R	Amplicon_004	Amplicon_010	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_R	Amplicon_010_F	Amplicon_004	Amplicon_010	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_R	Amplicon_010_R	Amplicon_004	Amplicon_010	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_F	Amplicon_013_F	Amplicon_004	Amplicon_013	Pool_1	Pool_1	True	0.0	0.9755481111960194	False	
+Amplicon_004_F	Amplicon_013_R	Amplicon_004	Amplicon_013	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_R	Amplicon_013_F	Amplicon_004	Amplicon_013	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_R	Amplicon_013_R	Amplicon_004	Amplicon_013	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_F	Amplicon_016_F	Amplicon_004	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_F	Amplicon_016_R	Amplicon_004	Amplicon_016	Pool_1	Pool_1	True	13.21595084850037	7.282117089015571	False	
+Amplicon_004_R	Amplicon_016_F	Amplicon_004	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_R	Amplicon_016_R	Amplicon_004	Amplicon_016	Pool_1	Pool_1	True	1.4731922609193475	0.0	False	
+Amplicon_004_F	Amplicon_019_F	Amplicon_004	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_F	Amplicon_019_R	Amplicon_004	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_R	Amplicon_019_F	Amplicon_004	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_R	Amplicon_019_R	Amplicon_004	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_F	Amplicon_022_F	Amplicon_004	Amplicon_022	Pool_1	Pool_1	True	6.21934987948606	0.0	False	
+Amplicon_004_F	Amplicon_022_R	Amplicon_004	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_004_R	Amplicon_022_F	Amplicon_004	Amplicon_022	Pool_1	Pool_1	True	1.157873132610007	4.9834978276543325	False	
+Amplicon_004_R	Amplicon_022_R	Amplicon_004	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_005_F	Amplicon_006_F	Amplicon_005	Amplicon_006	Pool_3	Pool_2	False	3.7105423559958126	0.0	True	overlapping_amplicons
+Amplicon_005_F	Amplicon_006_R	Amplicon_005	Amplicon_006	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_005_R	Amplicon_006_F	Amplicon_005	Amplicon_006	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_005_R	Amplicon_006_R	Amplicon_005	Amplicon_006	Pool_3	Pool_2	False	22.290053075569517	2.953076364658159	True	overlapping_amplicons
+Amplicon_005_F	Amplicon_007_F	Amplicon_005	Amplicon_007	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_005_F	Amplicon_007_R	Amplicon_005	Amplicon_007	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_005_R	Amplicon_007_F	Amplicon_005	Amplicon_007	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_005_R	Amplicon_007_R	Amplicon_005	Amplicon_007	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_005_F	Amplicon_008_F	Amplicon_005	Amplicon_008	Pool_3	Pool_3	True	3.104007180309452	0.0	False	
+Amplicon_005_F	Amplicon_008_R	Amplicon_005	Amplicon_008	Pool_3	Pool_3	True	2.8446430344984606	2.266150696020304	False	
+Amplicon_005_R	Amplicon_008_F	Amplicon_005	Amplicon_008	Pool_3	Pool_3	True	11.893238805247847	0.0	False	
+Amplicon_005_R	Amplicon_008_R	Amplicon_005	Amplicon_008	Pool_3	Pool_3	True	15.763302750251341	15.763302750251341	False	
+Amplicon_005_F	Amplicon_011_F	Amplicon_005	Amplicon_011	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_F	Amplicon_011_R	Amplicon_005	Amplicon_011	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_R	Amplicon_011_F	Amplicon_005	Amplicon_011	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_R	Amplicon_011_R	Amplicon_005	Amplicon_011	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_F	Amplicon_014_F	Amplicon_005	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_F	Amplicon_014_R	Amplicon_005	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_R	Amplicon_014_F	Amplicon_005	Amplicon_014	Pool_3	Pool_3	True	4.827220243108513	0.0	False	
+Amplicon_005_R	Amplicon_014_R	Amplicon_005	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_F	Amplicon_017_F	Amplicon_005	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_F	Amplicon_017_R	Amplicon_005	Amplicon_017	Pool_3	Pool_3	True	5.6476075594171675	0.0	False	
+Amplicon_005_R	Amplicon_017_F	Amplicon_005	Amplicon_017	Pool_3	Pool_3	True	1.4697370610156781	0.0	False	
+Amplicon_005_R	Amplicon_017_R	Amplicon_005	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_F	Amplicon_020_F	Amplicon_005	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_F	Amplicon_020_R	Amplicon_005	Amplicon_020	Pool_3	Pool_3	True	15.269479221818926	0.0	False	
+Amplicon_005_R	Amplicon_020_F	Amplicon_005	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_R	Amplicon_020_R	Amplicon_005	Amplicon_020	Pool_3	Pool_3	True	7.976049867853874	5.6952699997694936	False	
+Amplicon_005_F	Amplicon_023_F	Amplicon_005	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_F	Amplicon_023_R	Amplicon_005	Amplicon_023	Pool_3	Pool_3	True	4.0162916424581	4.0162916424581	False	
+Amplicon_005_R	Amplicon_023_F	Amplicon_005	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_005_R	Amplicon_023_R	Amplicon_005	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_006_F	Amplicon_007_F	Amplicon_006	Amplicon_007	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_006_F	Amplicon_007_R	Amplicon_006	Amplicon_007	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_006_R	Amplicon_007_F	Amplicon_006	Amplicon_007	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_006_R	Amplicon_007_R	Amplicon_006	Amplicon_007	Pool_2	Pool_1	False	9.192773280315407	0.0	True	overlapping_amplicons
+Amplicon_006_F	Amplicon_008_F	Amplicon_006	Amplicon_008	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_006_F	Amplicon_008_R	Amplicon_006	Amplicon_008	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_006_R	Amplicon_008_F	Amplicon_006	Amplicon_008	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_006_R	Amplicon_008_R	Amplicon_006	Amplicon_008	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_006_F	Amplicon_009_F	Amplicon_006	Amplicon_009	Pool_2	Pool_2	True	16.105963833399585	3.994933737749591	False	
+Amplicon_006_F	Amplicon_009_R	Amplicon_006	Amplicon_009	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_R	Amplicon_009_F	Amplicon_006	Amplicon_009	Pool_2	Pool_2	True	7.641344613662227	0.0	False	
+Amplicon_006_R	Amplicon_009_R	Amplicon_006	Amplicon_009	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_F	Amplicon_012_F	Amplicon_006	Amplicon_012	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_F	Amplicon_012_R	Amplicon_006	Amplicon_012	Pool_2	Pool_2	True	22.57219670128694	3.636010824479399	False	
+Amplicon_006_R	Amplicon_012_F	Amplicon_006	Amplicon_012	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_R	Amplicon_012_R	Amplicon_006	Amplicon_012	Pool_2	Pool_2	True	7.427667610397805	0.0	False	
+Amplicon_006_F	Amplicon_015_F	Amplicon_006	Amplicon_015	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_F	Amplicon_015_R	Amplicon_006	Amplicon_015	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_R	Amplicon_015_F	Amplicon_006	Amplicon_015	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_R	Amplicon_015_R	Amplicon_006	Amplicon_015	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_F	Amplicon_018_F	Amplicon_006	Amplicon_018	Pool_2	Pool_2	True	13.663820463720754	0.0	False	
+Amplicon_006_F	Amplicon_018_R	Amplicon_006	Amplicon_018	Pool_2	Pool_2	True	19.777678123442172	12.771618359261879	False	
+Amplicon_006_R	Amplicon_018_F	Amplicon_006	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_R	Amplicon_018_R	Amplicon_006	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_F	Amplicon_021_F	Amplicon_006	Amplicon_021	Pool_2	Pool_2	True	1.8822887933844186	1.8822887933844186	False	
+Amplicon_006_F	Amplicon_021_R	Amplicon_006	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_R	Amplicon_021_F	Amplicon_006	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_R	Amplicon_021_R	Amplicon_006	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_F	Amplicon_024_F	Amplicon_006	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_F	Amplicon_024_R	Amplicon_006	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_R	Amplicon_024_F	Amplicon_006	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_006_R	Amplicon_024_R	Amplicon_006	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_007_F	Amplicon_008_F	Amplicon_007	Amplicon_008	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_007_F	Amplicon_008_R	Amplicon_007	Amplicon_008	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_007_R	Amplicon_008_F	Amplicon_007	Amplicon_008	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_007_R	Amplicon_008_R	Amplicon_007	Amplicon_008	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_007_F	Amplicon_009_F	Amplicon_007	Amplicon_009	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_007_F	Amplicon_009_R	Amplicon_007	Amplicon_009	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_007_R	Amplicon_009_F	Amplicon_007	Amplicon_009	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_007_R	Amplicon_009_R	Amplicon_007	Amplicon_009	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_007_F	Amplicon_010_F	Amplicon_007	Amplicon_010	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_F	Amplicon_010_R	Amplicon_007	Amplicon_010	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_R	Amplicon_010_F	Amplicon_007	Amplicon_010	Pool_1	Pool_1	True	8.9877283900164	8.987728390016457	False	
+Amplicon_007_R	Amplicon_010_R	Amplicon_007	Amplicon_010	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_F	Amplicon_013_F	Amplicon_007	Amplicon_013	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_F	Amplicon_013_R	Amplicon_007	Amplicon_013	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_R	Amplicon_013_F	Amplicon_007	Amplicon_013	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_R	Amplicon_013_R	Amplicon_007	Amplicon_013	Pool_1	Pool_1	True	19.47981301709035	0.0	False	
+Amplicon_007_F	Amplicon_016_F	Amplicon_007	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_F	Amplicon_016_R	Amplicon_007	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_R	Amplicon_016_F	Amplicon_007	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_R	Amplicon_016_R	Amplicon_007	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_F	Amplicon_019_F	Amplicon_007	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_F	Amplicon_019_R	Amplicon_007	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_R	Amplicon_019_F	Amplicon_007	Amplicon_019	Pool_1	Pool_1	True	3.651786526764738	1.1716169387134414	False	
+Amplicon_007_R	Amplicon_019_R	Amplicon_007	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_F	Amplicon_022_F	Amplicon_007	Amplicon_022	Pool_1	Pool_1	True	9.354587095551437	0.0	False	
+Amplicon_007_F	Amplicon_022_R	Amplicon_007	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_R	Amplicon_022_F	Amplicon_007	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_007_R	Amplicon_022_R	Amplicon_007	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_008_F	Amplicon_009_F	Amplicon_008	Amplicon_009	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_008_F	Amplicon_009_R	Amplicon_008	Amplicon_009	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_008_R	Amplicon_009_F	Amplicon_008	Amplicon_009	Pool_3	Pool_2	False	15.615866769811305	0.0	True	overlapping_amplicons
+Amplicon_008_R	Amplicon_009_R	Amplicon_008	Amplicon_009	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_008_F	Amplicon_010_F	Amplicon_008	Amplicon_010	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_008_F	Amplicon_010_R	Amplicon_008	Amplicon_010	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_008_R	Amplicon_010_F	Amplicon_008	Amplicon_010	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_008_R	Amplicon_010_R	Amplicon_008	Amplicon_010	Pool_3	Pool_1	False	5.252124902349635	5.244091502022229	True	overlapping_amplicons
+Amplicon_008_F	Amplicon_011_F	Amplicon_008	Amplicon_011	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_F	Amplicon_011_R	Amplicon_008	Amplicon_011	Pool_3	Pool_3	True	2.827112953371966	0.0	False	
+Amplicon_008_R	Amplicon_011_F	Amplicon_008	Amplicon_011	Pool_3	Pool_3	True	3.9936461921382147	0.0	False	
+Amplicon_008_R	Amplicon_011_R	Amplicon_008	Amplicon_011	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_F	Amplicon_014_F	Amplicon_008	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_F	Amplicon_014_R	Amplicon_008	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_R	Amplicon_014_F	Amplicon_008	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_R	Amplicon_014_R	Amplicon_008	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_F	Amplicon_017_F	Amplicon_008	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_F	Amplicon_017_R	Amplicon_008	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_R	Amplicon_017_F	Amplicon_008	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_R	Amplicon_017_R	Amplicon_008	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_F	Amplicon_020_F	Amplicon_008	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_F	Amplicon_020_R	Amplicon_008	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_R	Amplicon_020_F	Amplicon_008	Amplicon_020	Pool_3	Pool_3	True	15.506898019841117	6.859547676416867	False	
+Amplicon_008_R	Amplicon_020_R	Amplicon_008	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_F	Amplicon_023_F	Amplicon_008	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_F	Amplicon_023_R	Amplicon_008	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_R	Amplicon_023_F	Amplicon_008	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_008_R	Amplicon_023_R	Amplicon_008	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_009_F	Amplicon_010_F	Amplicon_009	Amplicon_010	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_009_F	Amplicon_010_R	Amplicon_009	Amplicon_010	Pool_2	Pool_1	False	16.267829324121408	0.0	True	overlapping_amplicons
+Amplicon_009_R	Amplicon_010_F	Amplicon_009	Amplicon_010	Pool_2	Pool_1	False	12.974719361295115	0.8935697737559849	True	overlapping_amplicons
+Amplicon_009_R	Amplicon_010_R	Amplicon_009	Amplicon_010	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_009_F	Amplicon_011_F	Amplicon_009	Amplicon_011	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_009_F	Amplicon_011_R	Amplicon_009	Amplicon_011	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_009_R	Amplicon_011_F	Amplicon_009	Amplicon_011	Pool_2	Pool_3	False	15.809617691271058	0.0	True	overlapping_amplicons
+Amplicon_009_R	Amplicon_011_R	Amplicon_009	Amplicon_011	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_009_F	Amplicon_012_F	Amplicon_009	Amplicon_012	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_F	Amplicon_012_R	Amplicon_009	Amplicon_012	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_R	Amplicon_012_F	Amplicon_009	Amplicon_012	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_R	Amplicon_012_R	Amplicon_009	Amplicon_012	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_F	Amplicon_015_F	Amplicon_009	Amplicon_015	Pool_2	Pool_2	True	17.388219364618124	0.0	False	
+Amplicon_009_F	Amplicon_015_R	Amplicon_009	Amplicon_015	Pool_2	Pool_2	True	13.653906739025558	0.0	False	
+Amplicon_009_R	Amplicon_015_F	Amplicon_009	Amplicon_015	Pool_2	Pool_2	True	16.984618242302588	3.094826690932564	False	
+Amplicon_009_R	Amplicon_015_R	Amplicon_009	Amplicon_015	Pool_2	Pool_2	True	15.792104445390692	0.0	False	
+Amplicon_009_F	Amplicon_018_F	Amplicon_009	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_F	Amplicon_018_R	Amplicon_009	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_R	Amplicon_018_F	Amplicon_009	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_R	Amplicon_018_R	Amplicon_009	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_F	Amplicon_021_F	Amplicon_009	Amplicon_021	Pool_2	Pool_2	True	4.625602628465231	0.0	False	
+Amplicon_009_F	Amplicon_021_R	Amplicon_009	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_R	Amplicon_021_F	Amplicon_009	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_R	Amplicon_021_R	Amplicon_009	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_F	Amplicon_024_F	Amplicon_009	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_F	Amplicon_024_R	Amplicon_009	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_009_R	Amplicon_024_F	Amplicon_009	Amplicon_024	Pool_2	Pool_2	True	1.216710795401184	0.0	False	
+Amplicon_009_R	Amplicon_024_R	Amplicon_009	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_010_F	Amplicon_011_F	Amplicon_010	Amplicon_011	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_010_F	Amplicon_011_R	Amplicon_010	Amplicon_011	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_010_R	Amplicon_011_F	Amplicon_010	Amplicon_011	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_010_R	Amplicon_011_R	Amplicon_010	Amplicon_011	Pool_1	Pool_3	False	0.1864320139584379	0.0	True	overlapping_amplicons
+Amplicon_010_F	Amplicon_012_F	Amplicon_010	Amplicon_012	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_010_F	Amplicon_012_R	Amplicon_010	Amplicon_012	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_010_R	Amplicon_012_F	Amplicon_010	Amplicon_012	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_010_R	Amplicon_012_R	Amplicon_010	Amplicon_012	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_010_F	Amplicon_013_F	Amplicon_010	Amplicon_013	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_F	Amplicon_013_R	Amplicon_010	Amplicon_013	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_R	Amplicon_013_F	Amplicon_010	Amplicon_013	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_R	Amplicon_013_R	Amplicon_010	Amplicon_013	Pool_1	Pool_1	True	7.4174598381586065	0.0	False	
+Amplicon_010_F	Amplicon_016_F	Amplicon_010	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_F	Amplicon_016_R	Amplicon_010	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_R	Amplicon_016_F	Amplicon_010	Amplicon_016	Pool_1	Pool_1	True	5.252124902349635	0.0	False	
+Amplicon_010_R	Amplicon_016_R	Amplicon_010	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_F	Amplicon_019_F	Amplicon_010	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_F	Amplicon_019_R	Amplicon_010	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_R	Amplicon_019_F	Amplicon_010	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_R	Amplicon_019_R	Amplicon_010	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_F	Amplicon_022_F	Amplicon_010	Amplicon_022	Pool_1	Pool_1	True	26.43229387691872	14.307340998909638	False	
+Amplicon_010_F	Amplicon_022_R	Amplicon_010	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_R	Amplicon_022_F	Amplicon_010	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_010_R	Amplicon_022_R	Amplicon_010	Amplicon_022	Pool_1	Pool_1	True	1.8544935690683246	0.0	False	
+Amplicon_011_F	Amplicon_012_F	Amplicon_011	Amplicon_012	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_011_F	Amplicon_012_R	Amplicon_011	Amplicon_012	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_011_R	Amplicon_012_F	Amplicon_011	Amplicon_012	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_011_R	Amplicon_012_R	Amplicon_011	Amplicon_012	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_011_F	Amplicon_013_F	Amplicon_011	Amplicon_013	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_011_F	Amplicon_013_R	Amplicon_011	Amplicon_013	Pool_3	Pool_1	False	9.762558034439962	2.196988103162653	True	overlapping_amplicons
+Amplicon_011_R	Amplicon_013_F	Amplicon_011	Amplicon_013	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_011_R	Amplicon_013_R	Amplicon_011	Amplicon_013	Pool_3	Pool_1	False	6.1828186243491245	9.096805424628258	True	overlapping_amplicons
+Amplicon_011_F	Amplicon_014_F	Amplicon_011	Amplicon_014	Pool_3	Pool_3	True	1.199887798157647	0.0	False	
+Amplicon_011_F	Amplicon_014_R	Amplicon_011	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_R	Amplicon_014_F	Amplicon_011	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_R	Amplicon_014_R	Amplicon_011	Amplicon_014	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_F	Amplicon_017_F	Amplicon_011	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_F	Amplicon_017_R	Amplicon_011	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_R	Amplicon_017_F	Amplicon_011	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_R	Amplicon_017_R	Amplicon_011	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_F	Amplicon_020_F	Amplicon_011	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_F	Amplicon_020_R	Amplicon_011	Amplicon_020	Pool_3	Pool_3	True	6.870802054464434	0.0	False	
+Amplicon_011_R	Amplicon_020_F	Amplicon_011	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_R	Amplicon_020_R	Amplicon_011	Amplicon_020	Pool_3	Pool_3	True	1.29006953913472	2.225537721467788	False	
+Amplicon_011_F	Amplicon_023_F	Amplicon_011	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_F	Amplicon_023_R	Amplicon_011	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_R	Amplicon_023_F	Amplicon_011	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_011_R	Amplicon_023_R	Amplicon_011	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_012_F	Amplicon_013_F	Amplicon_012	Amplicon_013	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_012_F	Amplicon_013_R	Amplicon_012	Amplicon_013	Pool_2	Pool_1	False	7.271596550410152	8.837958603769948	True	overlapping_amplicons
+Amplicon_012_R	Amplicon_013_F	Amplicon_012	Amplicon_013	Pool_2	Pool_1	False	17.527546891010672	5.049104912102621	True	overlapping_amplicons
+Amplicon_012_R	Amplicon_013_R	Amplicon_012	Amplicon_013	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_012_F	Amplicon_014_F	Amplicon_012	Amplicon_014	Pool_2	Pool_3	False	14.907091263657492	11.820161165306104	True	overlapping_amplicons
+Amplicon_012_F	Amplicon_014_R	Amplicon_012	Amplicon_014	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_012_R	Amplicon_014_F	Amplicon_012	Amplicon_014	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_012_R	Amplicon_014_R	Amplicon_012	Amplicon_014	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_012_F	Amplicon_015_F	Amplicon_012	Amplicon_015	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_F	Amplicon_015_R	Amplicon_012	Amplicon_015	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_R	Amplicon_015_F	Amplicon_012	Amplicon_015	Pool_2	Pool_2	True	1.2478502960070728	0.0	False	
+Amplicon_012_R	Amplicon_015_R	Amplicon_012	Amplicon_015	Pool_2	Pool_2	True	1.178685216447093	0.0	False	
+Amplicon_012_F	Amplicon_018_F	Amplicon_012	Amplicon_018	Pool_2	Pool_2	True	1.8849871535684883	0.0	False	
+Amplicon_012_F	Amplicon_018_R	Amplicon_012	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_R	Amplicon_018_F	Amplicon_012	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_R	Amplicon_018_R	Amplicon_012	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_F	Amplicon_021_F	Amplicon_012	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_F	Amplicon_021_R	Amplicon_012	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_R	Amplicon_021_F	Amplicon_012	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_R	Amplicon_021_R	Amplicon_012	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_F	Amplicon_024_F	Amplicon_012	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_F	Amplicon_024_R	Amplicon_012	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_R	Amplicon_024_F	Amplicon_012	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_012_R	Amplicon_024_R	Amplicon_012	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_013_F	Amplicon_014_F	Amplicon_013	Amplicon_014	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_013_F	Amplicon_014_R	Amplicon_013	Amplicon_014	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_013_R	Amplicon_014_F	Amplicon_013	Amplicon_014	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_013_R	Amplicon_014_R	Amplicon_013	Amplicon_014	Pool_1	Pool_3	False	3.5015566663367395	0.0	True	overlapping_amplicons
+Amplicon_013_F	Amplicon_015_F	Amplicon_013	Amplicon_015	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_013_F	Amplicon_015_R	Amplicon_013	Amplicon_015	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_013_R	Amplicon_015_F	Amplicon_013	Amplicon_015	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_013_R	Amplicon_015_R	Amplicon_013	Amplicon_015	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_013_F	Amplicon_016_F	Amplicon_013	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_013_F	Amplicon_016_R	Amplicon_013	Amplicon_016	Pool_1	Pool_1	True	12.75477404684085	0.0	False	
+Amplicon_013_R	Amplicon_016_F	Amplicon_013	Amplicon_016	Pool_1	Pool_1	True	0.40718029168624525	0.0	False	
+Amplicon_013_R	Amplicon_016_R	Amplicon_013	Amplicon_016	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_013_F	Amplicon_019_F	Amplicon_013	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_013_F	Amplicon_019_R	Amplicon_013	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_013_R	Amplicon_019_F	Amplicon_013	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_013_R	Amplicon_019_R	Amplicon_013	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_013_F	Amplicon_022_F	Amplicon_013	Amplicon_022	Pool_1	Pool_1	True	10.915691389995118	0.0	False	
+Amplicon_013_F	Amplicon_022_R	Amplicon_013	Amplicon_022	Pool_1	Pool_1	True	7.950320900311453	3.0831190051484327	False	
+Amplicon_013_R	Amplicon_022_F	Amplicon_013	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_013_R	Amplicon_022_R	Amplicon_013	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_014_F	Amplicon_015_F	Amplicon_014	Amplicon_015	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_014_F	Amplicon_015_R	Amplicon_014	Amplicon_015	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_014_R	Amplicon_015_F	Amplicon_014	Amplicon_015	Pool_3	Pool_2	False	14.164090608152321	0.0	True	overlapping_amplicons
+Amplicon_014_R	Amplicon_015_R	Amplicon_014	Amplicon_015	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_014_F	Amplicon_016_F	Amplicon_014	Amplicon_016	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_014_F	Amplicon_016_R	Amplicon_014	Amplicon_016	Pool_3	Pool_1	False	0.0	1.3660157374575306	True	overlapping_amplicons
+Amplicon_014_R	Amplicon_016_F	Amplicon_014	Amplicon_016	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_014_R	Amplicon_016_R	Amplicon_014	Amplicon_016	Pool_3	Pool_1	False	2.1778004680516005	2.1778004680516005	True	overlapping_amplicons
+Amplicon_014_F	Amplicon_017_F	Amplicon_014	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_014_F	Amplicon_017_R	Amplicon_014	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_014_R	Amplicon_017_F	Amplicon_014	Amplicon_017	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_014_R	Amplicon_017_R	Amplicon_014	Amplicon_017	Pool_3	Pool_3	True	11.15158648419225	0.0	False	
+Amplicon_014_F	Amplicon_020_F	Amplicon_014	Amplicon_020	Pool_3	Pool_3	True	5.614734327700489	0.0	False	
+Amplicon_014_F	Amplicon_020_R	Amplicon_014	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_014_R	Amplicon_020_F	Amplicon_014	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_014_R	Amplicon_020_R	Amplicon_014	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_014_F	Amplicon_023_F	Amplicon_014	Amplicon_023	Pool_3	Pool_3	True	2.4889667794263346	0.0	False	
+Amplicon_014_F	Amplicon_023_R	Amplicon_014	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_014_R	Amplicon_023_F	Amplicon_014	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_014_R	Amplicon_023_R	Amplicon_014	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_015_F	Amplicon_016_F	Amplicon_015	Amplicon_016	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_015_F	Amplicon_016_R	Amplicon_015	Amplicon_016	Pool_2	Pool_1	False	24.65056885227608	9.207832914656649	True	overlapping_amplicons
+Amplicon_015_R	Amplicon_016_F	Amplicon_015	Amplicon_016	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_015_R	Amplicon_016_R	Amplicon_015	Amplicon_016	Pool_2	Pool_1	False	18.281315179222133	13.371747899855052	True	overlapping_amplicons
+Amplicon_015_F	Amplicon_017_F	Amplicon_015	Amplicon_017	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_015_F	Amplicon_017_R	Amplicon_015	Amplicon_017	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_015_R	Amplicon_017_F	Amplicon_015	Amplicon_017	Pool_2	Pool_3	False	18.145270093903207	18.145270093903207	True	overlapping_amplicons
+Amplicon_015_R	Amplicon_017_R	Amplicon_015	Amplicon_017	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_015_F	Amplicon_018_F	Amplicon_015	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_015_F	Amplicon_018_R	Amplicon_015	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_015_R	Amplicon_018_F	Amplicon_015	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_015_R	Amplicon_018_R	Amplicon_015	Amplicon_018	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_015_F	Amplicon_021_F	Amplicon_015	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_015_F	Amplicon_021_R	Amplicon_015	Amplicon_021	Pool_2	Pool_2	True	17.015109669871038	17.015109669871038	False	
+Amplicon_015_R	Amplicon_021_F	Amplicon_015	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_015_R	Amplicon_021_R	Amplicon_015	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_015_F	Amplicon_024_F	Amplicon_015	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_015_F	Amplicon_024_R	Amplicon_015	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_015_R	Amplicon_024_F	Amplicon_015	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_015_R	Amplicon_024_R	Amplicon_015	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_016_F	Amplicon_017_F	Amplicon_016	Amplicon_017	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_016_F	Amplicon_017_R	Amplicon_016	Amplicon_017	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_016_R	Amplicon_017_F	Amplicon_016	Amplicon_017	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_016_R	Amplicon_017_R	Amplicon_016	Amplicon_017	Pool_1	Pool_3	False	6.108608248696385	0.0	True	overlapping_amplicons
+Amplicon_016_F	Amplicon_018_F	Amplicon_016	Amplicon_018	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_016_F	Amplicon_018_R	Amplicon_016	Amplicon_018	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_016_R	Amplicon_018_F	Amplicon_016	Amplicon_018	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_016_R	Amplicon_018_R	Amplicon_016	Amplicon_018	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_016_F	Amplicon_019_F	Amplicon_016	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_016_F	Amplicon_019_R	Amplicon_016	Amplicon_019	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_016_R	Amplicon_019_F	Amplicon_016	Amplicon_019	Pool_1	Pool_1	True	7.953058393085371	2.0290398628356456	False	
+Amplicon_016_R	Amplicon_019_R	Amplicon_016	Amplicon_019	Pool_1	Pool_1	True	10.352247531026933	0.0	False	
+Amplicon_016_F	Amplicon_022_F	Amplicon_016	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_016_F	Amplicon_022_R	Amplicon_016	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_016_R	Amplicon_022_F	Amplicon_016	Amplicon_022	Pool_1	Pool_1	True	6.493507992128798	2.955212869830234	False	
+Amplicon_016_R	Amplicon_022_R	Amplicon_016	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_017_F	Amplicon_018_F	Amplicon_017	Amplicon_018	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_017_F	Amplicon_018_R	Amplicon_017	Amplicon_018	Pool_3	Pool_2	False	12.442410420098895	0.8833950498846548	True	overlapping_amplicons
+Amplicon_017_R	Amplicon_018_F	Amplicon_017	Amplicon_018	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_017_R	Amplicon_018_R	Amplicon_017	Amplicon_018	Pool_3	Pool_2	False	0.0	2.520242848446003	True	overlapping_amplicons
+Amplicon_017_F	Amplicon_019_F	Amplicon_017	Amplicon_019	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_017_F	Amplicon_019_R	Amplicon_017	Amplicon_019	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_017_R	Amplicon_019_F	Amplicon_017	Amplicon_019	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_017_R	Amplicon_019_R	Amplicon_017	Amplicon_019	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_017_F	Amplicon_020_F	Amplicon_017	Amplicon_020	Pool_3	Pool_3	True	12.083257033136306	4.169246197253699	False	
+Amplicon_017_F	Amplicon_020_R	Amplicon_017	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_017_R	Amplicon_020_F	Amplicon_017	Amplicon_020	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_017_R	Amplicon_020_R	Amplicon_017	Amplicon_020	Pool_3	Pool_3	True	5.309727343322777	5.309727343322834	False	
+Amplicon_017_F	Amplicon_023_F	Amplicon_017	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_017_F	Amplicon_023_R	Amplicon_017	Amplicon_023	Pool_3	Pool_3	True	7.939755612851457	0.0	False	
+Amplicon_017_R	Amplicon_023_F	Amplicon_017	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_017_R	Amplicon_023_R	Amplicon_017	Amplicon_023	Pool_3	Pool_3	True	2.7624688594528948	0.0	False	
+Amplicon_018_F	Amplicon_019_F	Amplicon_018	Amplicon_019	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_018_F	Amplicon_019_R	Amplicon_018	Amplicon_019	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_018_R	Amplicon_019_F	Amplicon_018	Amplicon_019	Pool_2	Pool_1	False	8.891211792439947	6.271307037170402	True	overlapping_amplicons
+Amplicon_018_R	Amplicon_019_R	Amplicon_018	Amplicon_019	Pool_2	Pool_1	False	0.0	3.3196964998373346	True	overlapping_amplicons
+Amplicon_018_F	Amplicon_020_F	Amplicon_018	Amplicon_020	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_018_F	Amplicon_020_R	Amplicon_018	Amplicon_020	Pool_2	Pool_3	False	19.254314524545634	8.46393213075288	True	overlapping_amplicons
+Amplicon_018_R	Amplicon_020_F	Amplicon_018	Amplicon_020	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_018_R	Amplicon_020_R	Amplicon_018	Amplicon_020	Pool_2	Pool_3	False	1.6731872164674542	0.0	True	overlapping_amplicons
+Amplicon_018_F	Amplicon_021_F	Amplicon_018	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_018_F	Amplicon_021_R	Amplicon_018	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_018_R	Amplicon_021_F	Amplicon_018	Amplicon_021	Pool_2	Pool_2	True	13.659007732232226	0.0	False	
+Amplicon_018_R	Amplicon_021_R	Amplicon_018	Amplicon_021	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_018_F	Amplicon_024_F	Amplicon_018	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_018_F	Amplicon_024_R	Amplicon_018	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_018_R	Amplicon_024_F	Amplicon_018	Amplicon_024	Pool_2	Pool_2	True	7.473093970498439	0.0	False	
+Amplicon_018_R	Amplicon_024_R	Amplicon_018	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_019_F	Amplicon_020_F	Amplicon_019	Amplicon_020	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_019_F	Amplicon_020_R	Amplicon_019	Amplicon_020	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_019_R	Amplicon_020_F	Amplicon_019	Amplicon_020	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_019_R	Amplicon_020_R	Amplicon_019	Amplicon_020	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_019_F	Amplicon_021_F	Amplicon_019	Amplicon_021	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_019_F	Amplicon_021_R	Amplicon_019	Amplicon_021	Pool_1	Pool_2	False	3.289372602779224	0.5155792341470828	True	overlapping_amplicons
+Amplicon_019_R	Amplicon_021_F	Amplicon_019	Amplicon_021	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_019_R	Amplicon_021_R	Amplicon_019	Amplicon_021	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_019_F	Amplicon_022_F	Amplicon_019	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_019_F	Amplicon_022_R	Amplicon_019	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_019_R	Amplicon_022_F	Amplicon_019	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_019_R	Amplicon_022_R	Amplicon_019	Amplicon_022	Pool_1	Pool_1	True	0.0	0.0	False	
+Amplicon_020_F	Amplicon_021_F	Amplicon_020	Amplicon_021	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_020_F	Amplicon_021_R	Amplicon_020	Amplicon_021	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_020_R	Amplicon_021_F	Amplicon_020	Amplicon_021	Pool_3	Pool_2	False	12.292765796854212	12.292765796854212	True	overlapping_amplicons
+Amplicon_020_R	Amplicon_021_R	Amplicon_020	Amplicon_021	Pool_3	Pool_2	False	6.897528243798604	1.0825966498287585	True	overlapping_amplicons
+Amplicon_020_F	Amplicon_022_F	Amplicon_020	Amplicon_022	Pool_3	Pool_1	False	1.393976556060295	0.0	True	overlapping_amplicons
+Amplicon_020_F	Amplicon_022_R	Amplicon_020	Amplicon_022	Pool_3	Pool_1	False	5.39965214181143	0.0	True	overlapping_amplicons
+Amplicon_020_R	Amplicon_022_F	Amplicon_020	Amplicon_022	Pool_3	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_020_R	Amplicon_022_R	Amplicon_020	Amplicon_022	Pool_3	Pool_1	False	20.327404989191507	10.223208965060223	True	overlapping_amplicons
+Amplicon_020_F	Amplicon_023_F	Amplicon_020	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_020_F	Amplicon_023_R	Amplicon_020	Amplicon_023	Pool_3	Pool_3	True	8.597744857067369	0.0	False	
+Amplicon_020_R	Amplicon_023_F	Amplicon_020	Amplicon_023	Pool_3	Pool_3	True	0.0	0.0	False	
+Amplicon_020_R	Amplicon_023_R	Amplicon_020	Amplicon_023	Pool_3	Pool_3	True	0.0	0.32654262107519116	False	
+Amplicon_021_F	Amplicon_022_F	Amplicon_021	Amplicon_022	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_021_F	Amplicon_022_R	Amplicon_021	Amplicon_022	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_021_R	Amplicon_022_F	Amplicon_021	Amplicon_022	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_021_R	Amplicon_022_R	Amplicon_021	Amplicon_022	Pool_2	Pool_1	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_021_F	Amplicon_023_F	Amplicon_021	Amplicon_023	Pool_2	Pool_3	False	0.0	6.397029224468895	True	overlapping_amplicons
+Amplicon_021_F	Amplicon_023_R	Amplicon_021	Amplicon_023	Pool_2	Pool_3	False	6.28483238216478	2.451847119226386	True	overlapping_amplicons
+Amplicon_021_R	Amplicon_023_F	Amplicon_021	Amplicon_023	Pool_2	Pool_3	False	9.295174490942884	0.0	True	overlapping_amplicons
+Amplicon_021_R	Amplicon_023_R	Amplicon_021	Amplicon_023	Pool_2	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_021_F	Amplicon_024_F	Amplicon_021	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_021_F	Amplicon_024_R	Amplicon_021	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_021_R	Amplicon_024_F	Amplicon_021	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_021_R	Amplicon_024_R	Amplicon_021	Amplicon_024	Pool_2	Pool_2	True	0.0	0.0	False	
+Amplicon_022_F	Amplicon_023_F	Amplicon_022	Amplicon_023	Pool_1	Pool_3	False	0.6035125677085489	0.0	True	overlapping_amplicons
+Amplicon_022_F	Amplicon_023_R	Amplicon_022	Amplicon_023	Pool_1	Pool_3	False	15.06764491846343	0.0	True	overlapping_amplicons
+Amplicon_022_R	Amplicon_023_F	Amplicon_022	Amplicon_023	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_022_R	Amplicon_023_R	Amplicon_022	Amplicon_023	Pool_1	Pool_3	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_022_F	Amplicon_024_F	Amplicon_022	Amplicon_024	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_022_F	Amplicon_024_R	Amplicon_022	Amplicon_024	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_022_R	Amplicon_024_F	Amplicon_022	Amplicon_024	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_022_R	Amplicon_024_R	Amplicon_022	Amplicon_024	Pool_1	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_022_F	Amplicon_025_F	Amplicon_022	Amplicon_025	Pool_1	Pool_4	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_022_F	Amplicon_025_R	Amplicon_022	Amplicon_025	Pool_1	Pool_4	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_022_R	Amplicon_025_F	Amplicon_022	Amplicon_025	Pool_1	Pool_4	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_022_R	Amplicon_025_R	Amplicon_022	Amplicon_025	Pool_1	Pool_4	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_023_F	Amplicon_024_F	Amplicon_023	Amplicon_024	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_023_F	Amplicon_024_R	Amplicon_023	Amplicon_024	Pool_3	Pool_2	False	0.28898876341128243	0.0	True	overlapping_amplicons
+Amplicon_023_R	Amplicon_024_F	Amplicon_023	Amplicon_024	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_023_R	Amplicon_024_R	Amplicon_023	Amplicon_024	Pool_3	Pool_2	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_023_F	Amplicon_025_F	Amplicon_023	Amplicon_025	Pool_3	Pool_4	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_023_F	Amplicon_025_R	Amplicon_023	Amplicon_025	Pool_3	Pool_4	False	0.28898876341128243	0.0	True	overlapping_amplicons
+Amplicon_023_R	Amplicon_025_F	Amplicon_023	Amplicon_025	Pool_3	Pool_4	False	18.86611408950921	15.283320931674893	True	overlapping_amplicons
+Amplicon_023_R	Amplicon_025_R	Amplicon_023	Amplicon_025	Pool_3	Pool_4	False	0.0	0.0	True	overlapping_amplicons
+Amplicon_024_F	Amplicon_025_F	Amplicon_024	Amplicon_025	Pool_2	Pool_4	False	0.0	0.0	True	overlapping_amplicons,shared_primer_sequence
+Amplicon_024_F	Amplicon_025_R	Amplicon_024	Amplicon_025	Pool_2	Pool_4	False	0.0	0.0	True	overlapping_amplicons,shared_primer_sequence
+Amplicon_024_R	Amplicon_025_F	Amplicon_024	Amplicon_025	Pool_2	Pool_4	False	0.0	0.0	True	overlapping_amplicons,shared_primer_sequence
+Amplicon_024_R	Amplicon_025_R	Amplicon_024	Amplicon_025	Pool_2	Pool_4	False	0.0	0.0	True	overlapping_amplicons,shared_primer_sequence

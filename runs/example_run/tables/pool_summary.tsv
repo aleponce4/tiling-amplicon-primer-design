@@ -1,0 +1,5 @@
+pool_id	amplicon_count	primer_count	amplicons
+Pool_1	7	14	Amplicon_004,Amplicon_007,Amplicon_010,Amplicon_013,Amplicon_016,Amplicon_019,Amplicon_022
+Pool_2	8	16	Amplicon_003,Amplicon_006,Amplicon_009,Amplicon_012,Amplicon_015,Amplicon_018,Amplicon_021,Amplicon_024
+Pool_3	8	16	Amplicon_001,Amplicon_005,Amplicon_008,Amplicon_011,Amplicon_014,Amplicon_017,Amplicon_020,Amplicon_023
+Pool_4	2	4	Amplicon_002,Amplicon_025

@@ -1,0 +1,23 @@
+preset: lab_tiled_1kb
+fasta: examples/example_target.fasta
+concatenate_records: true
+num_amplicons: 25
+outdir: runs/example_run
+bed_output: true
+amplicon_design:
+  allow_3prime_terminal_skip: true
+  max_3prime_terminal_skip: 120
+chemistry:
+  mv_conc: 50.0
+  dv_conc: 1.5
+  dntp_conc: 0.6
+  dna_conc: 50.0
+  dmso_conc: 0.0
+specificity:
+  three_prime_seed_length: 12
+  fail_3prime_seed_multi_binding: true
+pooling:
+  min_pools: 4
+  max_pools: 6
+  overlap_conflict_bp: 1
+  shared_primer_conflict: true

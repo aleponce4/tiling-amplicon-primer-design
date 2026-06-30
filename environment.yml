@@ -1,0 +1,18 @@
+name: amplicon-primer-design
+channels:
+  - conda-forge
+  - bioconda
+  - defaults
+dependencies:
+  - python>=3.10
+  - primer3-py
+  - biopython
+  - pandas
+  - numpy
+  - matplotlib
+  - pyfaidx
+  - typer
+  - pyyaml
+  - pytest
+  - pip
+

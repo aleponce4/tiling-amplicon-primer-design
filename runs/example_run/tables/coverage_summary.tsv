@@ -1,0 +1,2 @@
+target_length	number_of_amplicons	target_amplicon_size	min_coverage	max_coverage	mean_coverage	coverage_cv	number_uncovered_bases	number_bases_coverage_1	number_bases_coverage_2_or_more	allowed_3prime_terminal_skip_bases	effective_min_coverage	effective_number_uncovered_bases
+11521	25	1000	0	4	2.1979862859126813	0.21973313243195536	91	0	11430	91	2	0

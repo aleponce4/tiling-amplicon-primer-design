@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "amplicon-primer-design"
+version = "0.1.0"
+description = "General-purpose tiled amplicon primer design CLI."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "primer3-py",
+    "biopython",
+    "pandas",
+    "numpy",
+    "matplotlib",
+    "pyfaidx",
+    "typer",
+    "PyYAML",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+amplicon-primer-design = "amplicon_primer_design.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+

@@ -1,0 +1,254 @@
+2026-06-30 15:40:56,751 INFO Starting tiled amplicon primer design
+2026-06-30 15:40:56,751 INFO Output directory: runs\example_run
+2026-06-30 15:40:56,751 INFO Loaded target sequence (11521 bp)
+2026-06-30 15:40:56,751 INFO Using preset=lab_tiled_1kb target_amplicon_size=1000 allowed_amplicon_size_range=850-1150 min_coverage=2x
+2026-06-30 15:40:56,751 INFO Planned 25 amplicon windows
+2026-06-30 15:40:56,759 INFO Amplicon_001: trying strict;primer_length=19
+2026-06-30 15:40:56,806 INFO Amplicon_001: trying strict;primer_length=18
+2026-06-30 15:40:56,837 INFO Amplicon_001: trying strict;primer_length=20
+2026-06-30 15:40:56,932 INFO Amplicon_001: accepted 1-989 length=989 score=19.56 source=primer3
+2026-06-30 15:40:56,932 INFO Amplicon_002: trying strict;primer_length=19
+2026-06-30 15:40:56,977 INFO Amplicon_002: trying strict;primer_length=18
+2026-06-30 15:40:57,024 INFO Amplicon_002: trying strict;primer_length=20
+2026-06-30 15:40:57,183 INFO Amplicon_002: accepted 1-1094 length=1094 score=18.65 source=primer3
+2026-06-30 15:40:57,183 INFO Amplicon_003: trying strict;primer_length=19
+2026-06-30 15:40:58,442 INFO Amplicon_003: accepted 881-1874 length=994 score=10.60 source=primer3
+2026-06-30 15:40:58,442 INFO Amplicon_004: trying strict;primer_length=19
+2026-06-30 15:41:00,134 INFO Amplicon_004: accepted 948-1991 length=1044 score=14.33 source=primer3
+2026-06-30 15:41:00,134 INFO Amplicon_005: trying strict;primer_length=19
+2026-06-30 15:41:02,187 INFO Amplicon_005: accepted 1757-2701 length=945 score=15.78 source=primer3
+2026-06-30 15:41:02,187 INFO Amplicon_006: trying strict;primer_length=19
+2026-06-30 15:41:04,088 INFO Amplicon_006: accepted 1908-2992 length=1085 score=7.66 source=primer3
+2026-06-30 15:41:04,088 INFO Amplicon_007: trying strict;primer_length=19
+2026-06-30 15:41:04,959 INFO Amplicon_007: accepted 2638-3610 length=973 score=14.80 source=primer3
+2026-06-30 15:41:04,959 INFO Amplicon_008: trying strict;primer_length=19
+2026-06-30 15:41:07,208 INFO Amplicon_008: accepted 2844-3939 length=1096 score=13.24 source=primer3
+2026-06-30 15:41:07,208 INFO Amplicon_009: trying strict;primer_length=19
+2026-06-30 15:41:07,858 INFO Amplicon_009: accepted 3549-4505 length=957 score=11.46 source=primer3
+2026-06-30 15:41:07,858 INFO Amplicon_010: trying strict;primer_length=19
+2026-06-30 15:41:11,620 INFO Amplicon_010: accepted 3792-4886 length=1095 score=12.15 source=primer3
+2026-06-30 15:41:11,620 INFO Amplicon_011: trying strict;primer_length=19
+2026-06-30 15:41:12,365 INFO Amplicon_011: accepted 4407-5370 length=964 score=23.93 source=primer3
+2026-06-30 15:41:12,365 INFO Amplicon_012: trying strict;primer_length=19
+2026-06-30 15:41:14,361 INFO Amplicon_012: accepted 4743-5808 length=1066 score=21.22 source=primer3
+2026-06-30 15:41:14,361 INFO Amplicon_013: trying strict;primer_length=19
+2026-06-30 15:41:14,834 INFO Amplicon_013: accepted 5271-6260 length=990 score=14.12 source=primer3
+2026-06-30 15:41:14,834 INFO Amplicon_014: trying strict;primer_length=19
+2026-06-30 15:41:15,837 INFO Amplicon_014: accepted 5706-6748 length=1043 score=16.05 source=primer3
+2026-06-30 15:41:15,837 INFO Amplicon_015: trying strict;primer_length=19
+2026-06-30 15:41:16,204 INFO Amplicon_015: accepted 6183-7078 length=896 score=26.92 source=primer3
+2026-06-30 15:41:16,204 INFO Amplicon_016: trying strict;primer_length=19
+2026-06-30 15:41:17,773 INFO Amplicon_016: accepted 6633-7702 length=1070 score=8.86 source=primer3
+2026-06-30 15:41:17,773 INFO Amplicon_017: trying strict;primer_length=19
+2026-06-30 15:41:18,982 INFO Amplicon_017: accepted 7049-7993 length=945 score=16.30 source=primer3
+2026-06-30 15:41:18,982 INFO Amplicon_018: trying strict;primer_length=19
+2026-06-30 15:41:19,983 INFO Amplicon_018: accepted 7607-8679 length=1073 score=14.26 source=primer3
+2026-06-30 15:41:19,983 INFO Amplicon_019: trying strict;primer_length=19
+2026-06-30 15:41:21,399 INFO Amplicon_019: accepted 7894-8864 length=971 score=20.24 source=primer3
+2026-06-30 15:41:21,400 INFO Amplicon_020: trying strict;primer_length=19
+2026-06-30 15:41:23,793 INFO Amplicon_020: accepted 8587-9625 length=1039 score=17.86 source=primer3
+2026-06-30 15:41:23,793 INFO Amplicon_021: trying strict;primer_length=19
+2026-06-30 15:41:24,719 INFO Amplicon_021: accepted 8790-9731 length=942 score=16.26 source=primer3
+2026-06-30 15:41:24,721 INFO Amplicon_022: trying strict;primer_length=19
+2026-06-30 15:41:27,407 INFO Amplicon_022: accepted 9501-10555 length=1055 score=13.49 source=primer3
+2026-06-30 15:41:27,418 INFO Amplicon_023: trying strict;primer_length=19
+2026-06-30 15:41:28,947 INFO Amplicon_023: accepted 9668-10642 length=975 score=9.51 source=primer3
+2026-06-30 15:41:28,947 INFO Amplicon_024: trying strict;primer_length=19
+2026-06-30 15:41:29,019 INFO Amplicon_024: trying strict;primer_length=18
+2026-06-30 15:41:29,065 INFO Amplicon_024: trying strict;primer_length=20
+2026-06-30 15:41:29,156 INFO Amplicon_024: trying strict;primer_length=17
+2026-06-30 15:41:29,181 INFO Amplicon_024: trying strict;primer_length=21
+2026-06-30 15:41:29,306 INFO Amplicon_024: trying strict;primer_length=16
+2026-06-30 15:41:29,324 INFO Amplicon_024: trying strict;primer_length=22
+2026-06-30 15:41:29,489 INFO Amplicon_024: trying strict;primer_length=23
+2026-06-30 15:41:29,666 INFO Amplicon_024: trying region_expanded;primer_length=19
+2026-06-30 15:41:29,743 INFO Amplicon_024: trying region_expanded;primer_length=18
+2026-06-30 15:41:29,811 INFO Amplicon_024: trying region_expanded;primer_length=20
+2026-06-30 15:41:29,923 INFO Amplicon_024: trying region_expanded;primer_length=17
+2026-06-30 15:41:29,965 INFO Amplicon_024: trying region_expanded;primer_length=21
+2026-06-30 15:41:30,103 INFO Amplicon_024: trying region_expanded;primer_length=16
+2026-06-30 15:41:30,119 INFO Amplicon_024: trying region_expanded;primer_length=22
+2026-06-30 15:41:30,306 INFO Amplicon_024: trying region_expanded;primer_length=23
+2026-06-30 15:41:30,509 INFO Amplicon_024: trying primer_length_relaxed;primer_length=19
+2026-06-30 15:41:30,572 INFO Amplicon_024: trying primer_length_relaxed;primer_length=18
+2026-06-30 15:41:30,603 INFO Amplicon_024: trying primer_length_relaxed;primer_length=20
+2026-06-30 15:41:30,680 INFO Amplicon_024: trying primer_length_relaxed;primer_length=17
+2026-06-30 15:41:30,700 INFO Amplicon_024: trying primer_length_relaxed;primer_length=21
+2026-06-30 15:41:30,806 INFO Amplicon_024: trying primer_length_relaxed;primer_length=16
+2026-06-30 15:41:30,813 INFO Amplicon_024: trying primer_length_relaxed;primer_length=22
+2026-06-30 15:41:30,935 INFO Amplicon_024: trying primer_length_relaxed;primer_length=15
+2026-06-30 15:41:30,956 INFO Amplicon_024: trying primer_length_relaxed;primer_length=23
+2026-06-30 15:41:31,089 INFO Amplicon_024: trying primer_length_relaxed;primer_length=24
+2026-06-30 15:41:31,296 INFO Amplicon_024: trying tm_widened;primer_length=19
+2026-06-30 15:41:31,364 INFO Amplicon_024: trying tm_widened;primer_length=18
+2026-06-30 15:41:31,393 INFO Amplicon_024: trying tm_widened;primer_length=20
+2026-06-30 15:41:31,502 INFO Amplicon_024: trying tm_widened;primer_length=17
+2026-06-30 15:41:31,525 INFO Amplicon_024: trying tm_widened;primer_length=21
+2026-06-30 15:41:31,657 INFO Amplicon_024: trying tm_widened;primer_length=16
+2026-06-30 15:41:31,671 INFO Amplicon_024: trying tm_widened;primer_length=22
+2026-06-30 15:41:31,811 INFO Amplicon_024: trying tm_widened;primer_length=15
+2026-06-30 15:41:31,826 INFO Amplicon_024: trying tm_widened;primer_length=23
+2026-06-30 15:41:32,001 INFO Amplicon_024: trying tm_widened;primer_length=24
+2026-06-30 15:41:32,194 INFO Amplicon_024: trying tm_difference_widened;primer_length=19
+2026-06-30 15:41:32,263 INFO Amplicon_024: trying tm_difference_widened;primer_length=18
+2026-06-30 15:41:32,314 INFO Amplicon_024: trying tm_difference_widened;primer_length=20
+2026-06-30 15:41:32,410 INFO Amplicon_024: trying tm_difference_widened;primer_length=17
+2026-06-30 15:41:32,430 INFO Amplicon_024: trying tm_difference_widened;primer_length=21
+2026-06-30 15:41:32,559 INFO Amplicon_024: trying tm_difference_widened;primer_length=16
+2026-06-30 15:41:32,571 INFO Amplicon_024: trying tm_difference_widened;primer_length=22
+2026-06-30 15:41:32,729 INFO Amplicon_024: trying tm_difference_widened;primer_length=15
+2026-06-30 15:41:32,736 INFO Amplicon_024: trying tm_difference_widened;primer_length=23
+2026-06-30 15:41:32,900 INFO Amplicon_024: trying tm_difference_widened;primer_length=24
+2026-06-30 15:41:33,087 INFO Amplicon_024: trying end_amplicon_shortened;primer_length=19
+2026-06-30 15:41:33,253 INFO Amplicon_024: trying end_amplicon_shortened;primer_length=18
+2026-06-30 15:41:33,352 INFO Amplicon_024: trying end_amplicon_shortened;primer_length=20
+2026-06-30 15:41:33,572 INFO Amplicon_024: trying end_amplicon_shortened;primer_length=17
+2026-06-30 15:41:33,618 INFO Amplicon_024: trying end_amplicon_shortened;primer_length=21
+2026-06-30 15:41:33,916 INFO Amplicon_024: trying end_amplicon_shortened;primer_length=16
+2026-06-30 15:41:33,948 INFO Amplicon_024: trying end_amplicon_shortened;primer_length=22
+2026-06-30 15:41:34,306 INFO Amplicon_024: trying end_amplicon_shortened;primer_length=15
+2026-06-30 15:41:34,321 INFO Amplicon_024: trying end_amplicon_shortened;primer_length=23
+2026-06-30 15:41:34,721 INFO Amplicon_024: trying end_amplicon_shortened;primer_length=24
+2026-06-30 15:41:35,199 INFO Amplicon_024: trying three_prime_terminal_shifted;primer_length=19
+2026-06-30 15:41:35,262 INFO Amplicon_024: trying three_prime_terminal_shifted;primer_length=18
+2026-06-30 15:41:35,312 INFO Amplicon_024: trying three_prime_terminal_shifted;primer_length=20
+2026-06-30 15:41:35,376 INFO Amplicon_024: trying three_prime_terminal_shifted;primer_length=17
+2026-06-30 15:41:35,424 INFO Amplicon_024: trying three_prime_terminal_shifted;primer_length=21
+2026-06-30 15:41:35,493 INFO Amplicon_024: trying three_prime_terminal_shifted;primer_length=16
+2026-06-30 15:41:35,540 INFO Amplicon_024: trying three_prime_terminal_shifted;primer_length=22
+2026-06-30 15:41:35,767 INFO Amplicon_024: accepted 10398-11430 length=1033 score=509.60 source=bounded_local_scan
+2026-06-30 15:41:35,767 INFO Amplicon_025: trying strict;primer_length=19
+2026-06-30 15:41:35,813 INFO Amplicon_025: trying strict;primer_length=18
+2026-06-30 15:41:35,858 INFO Amplicon_025: trying strict;primer_length=20
+2026-06-30 15:41:35,926 INFO Amplicon_025: trying strict;primer_length=17
+2026-06-30 15:41:35,947 INFO Amplicon_025: trying strict;primer_length=21
+2026-06-30 15:41:36,043 INFO Amplicon_025: trying strict;primer_length=16
+2026-06-30 15:41:36,061 INFO Amplicon_025: trying strict;primer_length=22
+2026-06-30 15:41:36,164 INFO Amplicon_025: trying strict;primer_length=23
+2026-06-30 15:41:36,283 INFO Amplicon_025: trying region_expanded;primer_length=19
+2026-06-30 15:41:36,322 INFO Amplicon_025: trying region_expanded;primer_length=18
+2026-06-30 15:41:36,353 INFO Amplicon_025: trying region_expanded;primer_length=20
+2026-06-30 15:41:36,431 INFO Amplicon_025: trying region_expanded;primer_length=17
+2026-06-30 15:41:36,446 INFO Amplicon_025: trying region_expanded;primer_length=21
+2026-06-30 15:41:36,547 INFO Amplicon_025: trying region_expanded;primer_length=16
+2026-06-30 15:41:36,556 INFO Amplicon_025: trying region_expanded;primer_length=22
+2026-06-30 15:41:36,666 INFO Amplicon_025: trying region_expanded;primer_length=23
+2026-06-30 15:41:36,784 INFO Amplicon_025: trying primer_length_relaxed;primer_length=19
+2026-06-30 15:41:36,823 INFO Amplicon_025: trying primer_length_relaxed;primer_length=18
+2026-06-30 15:41:36,839 INFO Amplicon_025: trying primer_length_relaxed;primer_length=20
+2026-06-30 15:41:36,915 INFO Amplicon_025: trying primer_length_relaxed;primer_length=17
+2026-06-30 15:41:36,915 INFO Amplicon_025: trying primer_length_relaxed;primer_length=21
+2026-06-30 15:41:37,001 INFO Amplicon_025: trying primer_length_relaxed;primer_length=16
+2026-06-30 15:41:37,010 INFO Amplicon_025: trying primer_length_relaxed;primer_length=22
+2026-06-30 15:41:37,103 INFO Amplicon_025: trying primer_length_relaxed;primer_length=15
+2026-06-30 15:41:37,118 INFO Amplicon_025: trying primer_length_relaxed;primer_length=23
+2026-06-30 15:41:37,231 INFO Amplicon_025: trying primer_length_relaxed;primer_length=24
+2026-06-30 15:41:37,385 INFO Amplicon_025: trying tm_widened;primer_length=19
+2026-06-30 15:41:37,447 INFO Amplicon_025: trying tm_widened;primer_length=18
+2026-06-30 15:41:37,485 INFO Amplicon_025: trying tm_widened;primer_length=20
+2026-06-30 15:41:37,557 INFO Amplicon_025: trying tm_widened;primer_length=17
+2026-06-30 15:41:37,579 INFO Amplicon_025: trying tm_widened;primer_length=21
+2026-06-30 15:41:37,667 INFO Amplicon_025: trying tm_widened;primer_length=16
+2026-06-30 15:41:37,667 INFO Amplicon_025: trying tm_widened;primer_length=22
+2026-06-30 15:41:37,785 INFO Amplicon_025: trying tm_widened;primer_length=15
+2026-06-30 15:41:37,798 INFO Amplicon_025: trying tm_widened;primer_length=23
+2026-06-30 15:41:37,924 INFO Amplicon_025: trying tm_widened;primer_length=24
+2026-06-30 15:41:38,067 INFO Amplicon_025: trying tm_difference_widened;primer_length=19
+2026-06-30 15:41:38,115 INFO Amplicon_025: trying tm_difference_widened;primer_length=18
+2026-06-30 15:41:38,157 INFO Amplicon_025: trying tm_difference_widened;primer_length=20
+2026-06-30 15:41:38,231 INFO Amplicon_025: trying tm_difference_widened;primer_length=17
+2026-06-30 15:41:38,254 INFO Amplicon_025: trying tm_difference_widened;primer_length=21
+2026-06-30 15:41:38,348 INFO Amplicon_025: trying tm_difference_widened;primer_length=16
+2026-06-30 15:41:38,359 INFO Amplicon_025: trying tm_difference_widened;primer_length=22
+2026-06-30 15:41:38,468 INFO Amplicon_025: trying tm_difference_widened;primer_length=15
+2026-06-30 15:41:38,474 INFO Amplicon_025: trying tm_difference_widened;primer_length=23
+2026-06-30 15:41:38,594 INFO Amplicon_025: trying tm_difference_widened;primer_length=24
+2026-06-30 15:41:38,733 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=19
+2026-06-30 15:41:38,870 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=18
+2026-06-30 15:41:38,967 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=20
+2026-06-30 15:41:39,166 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=17
+2026-06-30 15:41:39,214 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=21
+2026-06-30 15:41:39,468 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=16
+2026-06-30 15:41:39,488 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=22
+2026-06-30 15:41:39,803 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=15
+2026-06-30 15:41:39,809 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=23
+2026-06-30 15:41:40,180 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=24
+2026-06-30 15:41:40,608 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=19
+2026-06-30 15:41:40,615 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=18
+2026-06-30 15:41:40,618 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=20
+2026-06-30 15:41:40,618 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=17
+2026-06-30 15:41:40,633 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=21
+2026-06-30 15:41:40,641 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=16
+2026-06-30 15:41:40,641 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=22
+2026-06-30 15:41:40,998 INFO Amplicon_025: accepted 10442-11430 length=989 score=491.59 source=bounded_local_scan
+2026-06-30 15:41:40,998 INFO Starting one refinement pass: failed_amplicons=0 min_coverage=0 coverage_cv=0.2197
+2026-06-30 15:41:40,998 INFO Amplicon_025: refinement window 10372-11521
+2026-06-30 15:41:40,998 INFO Amplicon_025: trying strict;primer_length=19
+2026-06-30 15:41:41,056 INFO Amplicon_025: trying strict;primer_length=18
+2026-06-30 15:41:41,071 INFO Amplicon_025: trying strict;primer_length=20
+2026-06-30 15:41:41,156 INFO Amplicon_025: trying strict;primer_length=17
+2026-06-30 15:41:41,165 INFO Amplicon_025: trying strict;primer_length=21
+2026-06-30 15:41:41,256 INFO Amplicon_025: trying strict;primer_length=16
+2026-06-30 15:41:41,271 INFO Amplicon_025: trying strict;primer_length=22
+2026-06-30 15:41:41,388 INFO Amplicon_025: trying strict;primer_length=23
+2026-06-30 15:41:41,510 INFO Amplicon_025: trying region_expanded;primer_length=19
+2026-06-30 15:41:41,604 INFO Amplicon_025: trying region_expanded;primer_length=18
+2026-06-30 15:41:41,650 INFO Amplicon_025: trying region_expanded;primer_length=20
+2026-06-30 15:41:41,787 INFO Amplicon_025: trying region_expanded;primer_length=17
+2026-06-30 15:41:41,819 INFO Amplicon_025: trying region_expanded;primer_length=21
+2026-06-30 15:41:41,968 INFO Amplicon_025: trying region_expanded;primer_length=16
+2026-06-30 15:41:41,988 INFO Amplicon_025: trying region_expanded;primer_length=22
+2026-06-30 15:41:42,167 INFO Amplicon_025: trying region_expanded;primer_length=23
+2026-06-30 15:41:42,350 INFO Amplicon_025: trying primer_length_relaxed;primer_length=19
+2026-06-30 15:41:42,417 INFO Amplicon_025: trying primer_length_relaxed;primer_length=18
+2026-06-30 15:41:42,462 INFO Amplicon_025: trying primer_length_relaxed;primer_length=20
+2026-06-30 15:41:42,555 INFO Amplicon_025: trying primer_length_relaxed;primer_length=17
+2026-06-30 15:41:42,577 INFO Amplicon_025: trying primer_length_relaxed;primer_length=21
+2026-06-30 15:41:42,697 INFO Amplicon_025: trying primer_length_relaxed;primer_length=16
+2026-06-30 15:41:42,706 INFO Amplicon_025: trying primer_length_relaxed;primer_length=22
+2026-06-30 15:41:42,854 INFO Amplicon_025: trying primer_length_relaxed;primer_length=15
+2026-06-30 15:41:42,868 INFO Amplicon_025: trying primer_length_relaxed;primer_length=23
+2026-06-30 15:41:43,009 INFO Amplicon_025: trying primer_length_relaxed;primer_length=24
+2026-06-30 15:41:43,197 INFO Amplicon_025: trying tm_widened;primer_length=19
+2026-06-30 15:41:43,276 INFO Amplicon_025: trying tm_widened;primer_length=18
+2026-06-30 15:41:43,342 INFO Amplicon_025: trying tm_widened;primer_length=20
+2026-06-30 15:41:43,446 INFO Amplicon_025: trying tm_widened;primer_length=17
+2026-06-30 15:41:43,490 INFO Amplicon_025: trying tm_widened;primer_length=21
+2026-06-30 15:41:43,641 INFO Amplicon_025: trying tm_widened;primer_length=16
+2026-06-30 15:41:43,649 INFO Amplicon_025: trying tm_widened;primer_length=22
+2026-06-30 15:41:43,828 INFO Amplicon_025: trying tm_widened;primer_length=15
+2026-06-30 15:41:43,835 INFO Amplicon_025: trying tm_widened;primer_length=23
+2026-06-30 15:41:44,021 INFO Amplicon_025: trying tm_widened;primer_length=24
+2026-06-30 15:41:44,223 INFO Amplicon_025: trying tm_difference_widened;primer_length=19
+2026-06-30 15:41:44,301 INFO Amplicon_025: trying tm_difference_widened;primer_length=18
+2026-06-30 15:41:44,364 INFO Amplicon_025: trying tm_difference_widened;primer_length=20
+2026-06-30 15:41:44,476 INFO Amplicon_025: trying tm_difference_widened;primer_length=17
+2026-06-30 15:41:44,509 INFO Amplicon_025: trying tm_difference_widened;primer_length=21
+2026-06-30 15:41:44,657 INFO Amplicon_025: trying tm_difference_widened;primer_length=16
+2026-06-30 15:41:44,674 INFO Amplicon_025: trying tm_difference_widened;primer_length=22
+2026-06-30 15:41:44,836 INFO Amplicon_025: trying tm_difference_widened;primer_length=15
+2026-06-30 15:41:44,842 INFO Amplicon_025: trying tm_difference_widened;primer_length=23
+2026-06-30 15:41:45,029 INFO Amplicon_025: trying tm_difference_widened;primer_length=24
+2026-06-30 15:41:45,231 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=19
+2026-06-30 15:41:45,391 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=18
+2026-06-30 15:41:45,515 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=20
+2026-06-30 15:41:45,760 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=17
+2026-06-30 15:41:45,809 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=21
+2026-06-30 15:41:46,124 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=16
+2026-06-30 15:41:46,149 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=22
+2026-06-30 15:41:46,506 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=15
+2026-06-30 15:41:46,523 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=23
+2026-06-30 15:41:46,940 INFO Amplicon_025: trying end_amplicon_shortened;primer_length=24
+2026-06-30 15:41:47,422 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=19
+2026-06-30 15:41:47,427 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=18
+2026-06-30 15:41:47,427 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=20
+2026-06-30 15:41:47,439 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=17
+2026-06-30 15:41:47,444 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=21
+2026-06-30 15:41:47,444 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=16
+2026-06-30 15:41:47,457 INFO Amplicon_025: trying three_prime_terminal_shifted;primer_length=22
+2026-06-30 15:41:47,572 INFO Amplicon_025: accepted 10292-11430 length=1139 score=491.96 source=bounded_local_scan
+2026-06-30 15:41:47,572 INFO Amplicon_025: refinement did not improve coverage/failure metric
+2026-06-30 15:41:47,572 INFO Reusing 5-prime terminal forward primer across 2 amplicons: ATAGGGCATGGTATAGAGGC
+2026-06-30 15:41:48,193 INFO Assigned primers to 4 pool(s)
+2026-06-30 15:41:49,508 INFO Final coverage: min=0 effective_min=2 max=4 mean=2.1980 cv=0.2197 uncovered=91 effective_uncovered=0 allowed_3prime_skip=91
+2026-06-30 15:41:49,508 INFO Design complete
