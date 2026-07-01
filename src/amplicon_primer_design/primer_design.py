@@ -6,6 +6,7 @@ from dataclasses import dataclass, replace
 from typing import Any
 
 from .config import DesignConfig
+from .guide import GuidePrimer, ResolvedGuideAmplicon, guide_match_summary
 from .primer_qc import (
     calc_hairpin_tm,
     calc_end_stability_tm,
@@ -875,6 +876,410 @@ def _manual_design_candidates(
             )
             pairs.append(pair)
     return pairs
+
+
+def _guide_radii(config: DesignConfig) -> list[int]:
+    radii = {0, config.guide_initial_shift, min(config.guide_max_shift, config.guide_initial_shift * 2), config.guide_max_shift}
+    return sorted(radius for radius in radii if 0 <= radius <= config.guide_max_shift)
+
+
+def _guide_anchor(guide: ResolvedGuideAmplicon, direction: str) -> int:
+    return guide.forward_anchor_start if direction == "F" else guide.reverse_anchor_end
+
+
+def _guide_primer_shift(primer: PrimerCandidate, guide: ResolvedGuideAmplicon) -> int:
+    anchor = _guide_anchor(guide, primer.direction)
+    current = primer.start if primer.direction == "F" else primer.end
+    return abs(current - anchor)
+
+
+def _guide_pair_shift(pair: PrimerPairDesign, guide: ResolvedGuideAmplicon) -> int:
+    if pair.forward is None or pair.reverse is None:
+        return 10_000_000
+    return _guide_primer_shift(pair.forward, guide) + _guide_primer_shift(pair.reverse, guide)
+
+
+def _guide_target_length(guide: ResolvedGuideAmplicon) -> int:
+    return max(1, guide.reverse_anchor_end - guide.forward_anchor_start)
+
+
+def _guide_sort_key(pair: PrimerPairDesign, guide: ResolvedGuideAmplicon) -> tuple[int, int, int, float]:
+    source_rank = {"guide_exact": 0, "guide_missing_mate_rescue": 1, "guide_rescue": 2}.get(pair.source, 3)
+    return (
+        source_rank,
+        _guide_pair_shift(pair, guide),
+        abs(pair.amplicon_length - _guide_target_length(guide)),
+        pair.score,
+    )
+
+
+def _guide_stage(config: DesignConfig, radius: int, window: AmpliconWindow) -> _RelaxationStage:
+    tm_diff_delta = max(0.0, config.relaxed_max_tm_difference - config.max_tm_difference)
+    return _RelaxationStage(
+        name=f"guide_radius_{radius}",
+        search_pad=radius,
+        tm_delta=2.0,
+        tm_diff_delta=tm_diff_delta,
+        use_relaxed_lengths=True,
+        allow_short_end_amplicon=window.is_first or window.is_last,
+        allow_3prime_terminal_skip=window.is_last,
+    )
+
+
+def _primer_individual_ok(primer: PrimerCandidate, config: DesignConfig, stage: _RelaxationStage) -> bool:
+    tm_low, tm_high = _tm_bounds(config, stage)
+    gc_low, gc_high = _gc_bounds(config, stage)
+    if primer.rejection_reason:
+        return False
+    if not (tm_low <= primer.tm <= tm_high):
+        return False
+    if not (gc_low <= primer.gc <= gc_high):
+        return False
+    if primer.hairpin_tm > config.max_hairpin_th:
+        return False
+    if primer.self_any_tm > config.max_self_any_th or primer.self_end_tm > config.max_self_end_th:
+        return False
+    if primer.end_stability > config.max_end_stability:
+        return False
+    return True
+
+
+def _guide_existing_candidate(
+    target_sequence: str,
+    guide_primer: GuidePrimer | None,
+    config: DesignConfig,
+) -> PrimerCandidate | None:
+    if guide_primer is None or not config.guide_keep_valid_exact:
+        return None
+    matches = guide_match_summary(
+        guide_primer,
+        target_sequence=target_sequence,
+        seed_length=config.specificity_3prime_seed_length,
+    )
+    if not matches.is_unique_intended or matches.seed_total_count != 1:
+        return None
+    start, end = matches.intended_positions[0]
+    return _make_primer(
+        name=f"Amplicon_{guide_primer.primer_set:03d}_{guide_primer.direction}",
+        sequence=guide_primer.sequence,
+        direction=guide_primer.direction,
+        start=start,
+        end=end,
+        config=config,
+    )
+
+
+def _guided_primer_candidates(
+    target_sequence: str,
+    *,
+    window: AmpliconWindow,
+    guide: ResolvedGuideAmplicon,
+    config: DesignConfig,
+    stage: _RelaxationStage,
+    radius: int,
+) -> tuple[list[PrimerCandidate], list[PrimerCandidate]]:
+    target_length = len(target_sequence)
+    lengths = primer_length_order(
+        config.preferred_primer_length,
+        config.relaxed_min_primer_length,
+        config.relaxed_max_primer_length,
+    )
+    forward_starts = [0] if window.is_first else range(
+        max(0, guide.forward_anchor_start - radius),
+        min(target_length, guide.forward_anchor_start + radius + 1),
+    )
+    if window.is_last and config.allow_3prime_terminal_skip:
+        right_low = max(0, target_length - config.max_3prime_terminal_skip)
+        terminal_right_ends = range(right_low, target_length + 1)
+    elif window.is_last:
+        terminal_right_ends = [target_length]
+    else:
+        terminal_right_ends = []
+    right_end_values = set(
+        range(
+            max(1, guide.reverse_anchor_end - radius),
+            min(target_length, guide.reverse_anchor_end + radius) + 1,
+        )
+    )
+    right_end_values.update(terminal_right_ends)
+
+    forward_candidates: dict[tuple[str, int, int], PrimerCandidate] = {}
+    reverse_candidates: dict[tuple[str, int, int], PrimerCandidate] = {}
+
+    existing_forward = _guide_existing_candidate(target_sequence, guide.forward, config)
+    existing_reverse = _guide_existing_candidate(target_sequence, guide.reverse, config)
+    for primer in (existing_forward, existing_reverse):
+        if primer is None or _guide_primer_shift(primer, guide) > radius:
+            continue
+        if primer.direction == "F":
+            forward_candidates[(primer.sequence, primer.start, primer.end)] = primer
+        else:
+            reverse_candidates[(primer.sequence, primer.start, primer.end)] = primer
+
+    for primer_length in lengths:
+        for start in forward_starts:
+            end = start + primer_length
+            if end > target_length:
+                continue
+            primer = _make_primer(
+                name=f"{window.amplicon_id}_F",
+                sequence=target_sequence[start:end],
+                direction="F",
+                start=start,
+                end=end,
+                config=config,
+            )
+            if _primer_individual_ok(primer, config, stage):
+                forward_candidates[(primer.sequence, primer.start, primer.end)] = primer
+        for end in right_end_values:
+            start = end - primer_length
+            if start < 0:
+                continue
+            primer = _make_primer(
+                name=f"{window.amplicon_id}_R",
+                sequence=reverse_complement(target_sequence[start:end]),
+                direction="R",
+                start=start,
+                end=end,
+                config=config,
+            )
+            if _primer_individual_ok(primer, config, stage):
+                reverse_candidates[(primer.sequence, primer.start, primer.end)] = primer
+
+    forward = sorted(
+        forward_candidates.values(),
+        key=lambda primer: (_guide_primer_shift(primer, guide), primer_individual_score(primer, config)),
+    )
+    reverse = sorted(
+        reverse_candidates.values(),
+        key=lambda primer: (_guide_primer_shift(primer, guide), primer_individual_score(primer, config)),
+    )
+    return forward[:35], reverse[:35]
+
+
+def _guided_manual_design_candidates(
+    target_sequence: str,
+    *,
+    window: AmpliconWindow,
+    guide: ResolvedGuideAmplicon,
+    config: DesignConfig,
+    stage: _RelaxationStage,
+    radius: int,
+    used_sequences: set[str],
+) -> list[PrimerPairDesign]:
+    product_low, product_high = _product_range(config, len(target_sequence), stage, window)
+    forward_candidates, reverse_candidates = _guided_primer_candidates(
+        target_sequence,
+        window=window,
+        guide=guide,
+        config=config,
+        stage=stage,
+        radius=radius,
+    )
+    missing_mate = guide.forward is None or guide.reverse is None
+    pairs: list[PrimerPairDesign] = []
+    for forward in forward_candidates:
+        for reverse in reverse_candidates:
+            amplicon_length = reverse.end - forward.start
+            if amplicon_length < product_low or amplicon_length > product_high:
+                continue
+            if _guide_primer_shift(forward, guide) > radius or _guide_primer_shift(reverse, guide) > radius:
+                continue
+            old_forward = bool(guide.forward and forward.sequence == guide.forward.sequence)
+            old_reverse = bool(guide.reverse and reverse.sequence == guide.reverse.sequence)
+            if old_forward and old_reverse and not missing_mate:
+                source = "guide_exact"
+            elif missing_mate:
+                source = "guide_missing_mate_rescue"
+            else:
+                source = "guide_rescue"
+            pair = _pair_from_primers(
+                window=window,
+                forward=forward,
+                reverse=reverse,
+                config=config,
+                stage=stage,
+                primer_length=forward.length,
+                status="pass",
+                notes=(
+                    f"{source};guide_radius={radius};"
+                    f"forward_shift={_guide_primer_shift(forward, guide)};"
+                    f"reverse_shift={_guide_primer_shift(reverse, guide)}"
+                ),
+                source=source,
+                used_sequences=used_sequences,
+            )
+            pairs.append(pair)
+    return pairs
+
+
+def _guided_primer3_candidates(
+    target_sequence: str,
+    *,
+    window: AmpliconWindow,
+    guide: ResolvedGuideAmplicon,
+    config: DesignConfig,
+    stage: _RelaxationStage,
+    radius: int,
+    logger: logging.Logger,
+    used_sequences: set[str],
+) -> tuple[list[PrimerPairDesign], str]:
+    candidates: list[PrimerPairDesign] = []
+    explain_parts: list[str] = []
+    for primer_length in primer_length_order(
+        config.preferred_primer_length,
+        config.relaxed_min_primer_length,
+        config.relaxed_max_primer_length,
+    ):
+        pairs, explain = _primer3_design_candidates(
+            target_sequence,
+            window,
+            config,
+            stage,
+            primer_length,
+            logger,
+            used_sequences,
+        )
+        if explain:
+            explain_parts.append(explain)
+        for pair in pairs:
+            if pair.forward is None or pair.reverse is None:
+                continue
+            if _guide_primer_shift(pair.forward, guide) > radius or _guide_primer_shift(pair.reverse, guide) > radius:
+                continue
+            candidates.append(
+                replace(
+                    pair,
+                    source="guide_rescue",
+                    notes=(
+                        f"{pair.notes};guide_primer3_candidate;guide_radius={radius};"
+                        f"forward_shift={_guide_primer_shift(pair.forward, guide)};"
+                        f"reverse_shift={_guide_primer_shift(pair.reverse, guide)}"
+                    ),
+                )
+            )
+    return candidates, " | ".join(explain_parts[-3:])
+
+
+def design_guided_primer_pair_for_window(
+    target_sequence: str,
+    window: AmpliconWindow,
+    guide: ResolvedGuideAmplicon,
+    config: DesignConfig,
+    *,
+    used_sequences: set[str] | None = None,
+    logger: logging.Logger | None = None,
+) -> PrimerPairDesign:
+    logger = logger or logging.getLogger(__name__)
+    used_sequences = used_sequences or set()
+    best_failed: PrimerPairDesign | None = None
+    failure_notes: list[str] = []
+    target_length = len(target_sequence)
+
+    for radius in _guide_radii(config):
+        stage = _guide_stage(config, radius, window)
+        logger.info("%s: trying guided radius %s bp", window.amplicon_id, radius)
+        manual_candidates = _guided_manual_design_candidates(
+            target_sequence,
+            window=window,
+            guide=guide,
+            config=config,
+            stage=stage,
+            radius=radius,
+            used_sequences=used_sequences,
+        )
+        for candidate in sorted(manual_candidates, key=lambda pair: _guide_sort_key(pair, guide)):
+            reasons = _validation_reasons(
+                candidate,
+                config=config,
+                target_length=target_length,
+                stage=stage,
+                target_sequence=target_sequence,
+            )
+            if reasons:
+                failed = _with_status(candidate, "fail", ",".join(reasons))
+                if best_failed is None or _guide_sort_key(failed, guide) < _guide_sort_key(best_failed, guide):
+                    best_failed = failed
+                continue
+            logger.info(
+                "%s: accepted guided design %s-%s length=%s shift=%s score=%.2f source=%s",
+                window.amplicon_id,
+                candidate.amplicon_start + 1,
+                candidate.amplicon_end,
+                candidate.amplicon_length,
+                _guide_pair_shift(candidate, guide),
+                candidate.score,
+                candidate.source,
+            )
+            return candidate
+
+    for radius in _guide_radii(config):
+        stage = _guide_stage(config, radius, window)
+        logger.info("%s: trying guided Primer3 fallback radius %s bp", window.amplicon_id, radius)
+        primer3_candidates, explain = _guided_primer3_candidates(
+            target_sequence,
+            window=window,
+            guide=guide,
+            config=config,
+            stage=stage,
+            radius=radius,
+            logger=logger,
+            used_sequences=used_sequences,
+        )
+        if explain:
+            failure_notes.append(f"guide_radius={radius}: {explain}")
+        for candidate in sorted(primer3_candidates, key=lambda pair: _guide_sort_key(pair, guide)):
+            reasons = _validation_reasons(
+                candidate,
+                config=config,
+                target_length=target_length,
+                stage=stage,
+                target_sequence=target_sequence,
+            )
+            if reasons:
+                failed = _with_status(candidate, "fail", ",".join(reasons))
+                if best_failed is None or _guide_sort_key(failed, guide) < _guide_sort_key(best_failed, guide):
+                    best_failed = failed
+                continue
+            logger.info(
+                "%s: accepted guided Primer3 fallback design %s-%s length=%s shift=%s score=%.2f source=%s",
+                window.amplicon_id,
+                candidate.amplicon_start + 1,
+                candidate.amplicon_end,
+                candidate.amplicon_length,
+                _guide_pair_shift(candidate, guide),
+                candidate.score,
+                candidate.source,
+            )
+            return candidate
+
+    if best_failed is not None:
+        notes = best_failed.notes
+        if failure_notes:
+            notes = f"{notes}; {' | '.join(failure_notes[-3:])}"
+        logger.warning("%s: guided design failed, returning best failed candidate: %s", window.amplicon_id, notes)
+        return _with_status(best_failed, "fail", notes)
+
+    notes = "guided_no_candidate_pairs_found"
+    if failure_notes:
+        notes = f"{notes}; {' | '.join(failure_notes[-3:])}"
+    logger.warning("%s: guided design failed with no candidate pairs", window.amplicon_id)
+    return PrimerPairDesign(
+        amplicon_id=window.amplicon_id,
+        window=window,
+        forward=None,
+        reverse=None,
+        amplicon_start=window.start,
+        amplicon_end=window.end,
+        amplicon_length=window.length,
+        pair_heterodimer_tm=math.inf,
+        tm_difference=math.inf,
+        score=math.inf,
+        constraint_relaxation_used="guided_all_attempts_failed",
+        status="fail",
+        notes=notes,
+        source="guide_rescue",
+    )
 
 
 def design_primer_pair_for_window(

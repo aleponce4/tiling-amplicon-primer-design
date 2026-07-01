@@ -33,7 +33,9 @@ def _design_with_status(design: PrimerPairDesign, status: str, notes: str) -> Pr
 
 def _terminal_product_range(design: PrimerPairDesign, config: DesignConfig, target_length: int) -> tuple[int, int]:
     terminal = design.window.is_first or design.window.is_last or design.amplicon_start == 0 or design.amplicon_end == target_length
-    if terminal and "end_amplicon_shortened" in design.constraint_relaxation_used:
+    if terminal and (
+        "end_amplicon_shortened" in design.constraint_relaxation_used or design.source.startswith("guide_")
+    ):
         return config.end_min_amplicon_size, min(target_length, config.end_max_amplicon_size)
     if target_length < config.min_amplicon_size:
         return target_length, target_length
@@ -51,7 +53,10 @@ def _allowed_3prime_terminal_skip(design: PrimerPairDesign, config: DesignConfig
     if (
         skip_bases > 0
         and config.allow_3prime_terminal_skip
-        and "three_prime_terminal_shifted" in design.constraint_relaxation_used
+        and (
+            "three_prime_terminal_shifted" in design.constraint_relaxation_used
+            or design.source.startswith("guide_")
+        )
         and skip_bases <= config.max_3prime_terminal_skip
     ):
         return skip_bases

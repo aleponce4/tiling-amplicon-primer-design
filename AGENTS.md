@@ -27,6 +27,7 @@ Do not hard-code organism-specific assumptions.
 - Primer3 thermodynamic end-complementarity and chemistry settings are part of design and final QC
 - exact target-specificity scanning is enabled against the provided target
 - primer pooling tries 4, then 5, then 6 pools
+- guided redesign mode can use a SnapGene-style primer list as a coordinate guide; old primers are not locked unless they exact-bind uniquely and pass QC
 
 Use Primer3 / primer3-py for primer design and thermodynamic checks. Use Biopython only for FASTA parsing and sequence handling if useful.
 
@@ -50,6 +51,8 @@ Use 1-based coordinates in user-facing outputs. Reverse primers must be reported
 
 The current relaxation order is: move local binding sites, relax primer length to 15-24 nt, widen Tm tolerance, widen pair Tm difference, allow shorter terminal amplicons for end rescue, then allow bounded 3-prime terminal reverse-primer shift if configured.
 
+Guided redesign uses primer set numbers and binding coordinates from `--guide-primer-set`. It tries exact-valid old primers first, then local rescue radii of 0, initial shift, double initial shift, and max shift. It may make small pre-design boundary repairs when the guide intervals themselves miss requested coverage.
+
 Final outputs must be based on post-reuse/post-refinement validation. If a terminal primer is reused or any primer is swapped later, rerun amplicon size, primer QC, target specificity, duplicate policy, pair thermodynamics, and coverage validation before writing final results.
 
 Do not hide 3-prime terminal skips. Full-target coverage should still show the skipped tail as uncovered. Pass/fail can use `effective_min_coverage` only for the configured bounded 3-prime terminal skip exception.
@@ -66,6 +69,8 @@ Use hard-vs-soft config names consistently. `require_*` and `allow_*` settings m
 - `primer_pools.tsv`
 - `pool_summary.tsv`
 - `pool_interactions.tsv`
+- `guide_primer_check.tsv` for guided runs
+- `guided_redesign_summary.tsv` for guided runs
 - `design_overview.png/.pdf`
 - `settings_used.yaml`
 - `run.log`

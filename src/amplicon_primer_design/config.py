@@ -208,6 +208,11 @@ class DesignConfig:
     pool_shared_primer_conflict: bool = True
     allow_3prime_terminal_skip: bool = True
     max_3prime_terminal_skip: int = 120
+    guide_primer_set: Path | None = None
+    guide_primer_format: str = "snapgene"
+    guide_max_shift: int = 200
+    guide_initial_shift: int = 50
+    guide_keep_valid_exact: bool = True
     chemistry: ChemistryConfig = field(default_factory=ChemistryConfig)
     min_amplicon_overlap: int = 0
     min_coverage: int = 2
@@ -350,6 +355,16 @@ class DesignConfig:
             raise ConfigError("Pool overlap conflict threshold cannot be negative.")
         if self.max_3prime_terminal_skip < 0:
             raise ConfigError("Maximum 3-prime terminal skip cannot be negative.")
+        if self.guide_primer_format.lower() != "snapgene":
+            raise ConfigError("Only guide primer format 'snapgene' is currently supported.")
+        if self.guide_primer_set is not None and not self.guide_primer_set.is_file():
+            raise ConfigError(f"Guide primer set does not exist: {self.guide_primer_set}")
+        if self.guide_max_shift < 0:
+            raise ConfigError("Guide maximum shift cannot be negative.")
+        if self.guide_initial_shift < 0:
+            raise ConfigError("Guide initial shift cannot be negative.")
+        if self.guide_initial_shift > self.guide_max_shift:
+            raise ConfigError("Guide initial shift cannot be greater than guide maximum shift.")
         for field_name in ("mv_conc", "dv_conc", "dntp_conc", "dna_conc", "dmso_conc"):
             if getattr(self.chemistry, field_name) < 0:
                 raise ConfigError(f"chemistry.{field_name} cannot be negative.")
@@ -371,7 +386,7 @@ class DesignConfig:
 
     def to_dict(self) -> dict[str, Any]:
         data = asdict(self)
-        for key in ("fasta", "outdir"):
+        for key in ("fasta", "outdir", "guide_primer_set"):
             if data.get(key) is not None:
                 data[key] = str(data[key])
         return data
@@ -552,6 +567,17 @@ def _flatten_nested_config(data: dict[str, Any]) -> dict[str, Any]:
         }
         _copy_mapped_values(pooling, flattened, mapping)
 
+    guide = data.pop("guide", None)
+    if isinstance(guide, dict):
+        mapping = {
+            "primer_set": "guide_primer_set",
+            "primer_format": "guide_primer_format",
+            "max_shift": "guide_max_shift",
+            "initial_shift": "guide_initial_shift",
+            "keep_valid_exact": "guide_keep_valid_exact",
+        }
+        _copy_mapped_values(guide, flattened, mapping)
+
     thermodynamics = data.pop("thermodynamics", None)
     if isinstance(thermodynamics, dict):
         flattened.update(thermodynamics)
@@ -577,7 +603,7 @@ def build_config(file_data: dict[str, Any] | None = None, overrides: dict[str, A
     values["preset"] = preset_name
     values.update(file_values)
     values.update(override_values)
-    for key in ("fasta", "outdir"):
+    for key in ("fasta", "outdir", "guide_primer_set"):
         if key in values and values[key] is not None:
             values[key] = Path(values[key])
     if isinstance(values.get("chemistry"), ChemistryConfig):

@@ -9,6 +9,12 @@ import typer
 from .config import ConfigError, DesignConfig, build_config, load_config_file
 from .coverage import CoverageSummary, compute_coverage
 from .fasta import FastaError, load_target_sequence
+from .guide import (
+    build_guide_primer_checks,
+    build_guided_redesign_records,
+    parse_guide_primer_set,
+    resolve_guided_amplicons,
+)
 from .output import (
     ensure_output_layout,
     logs_dir,
@@ -19,7 +25,12 @@ from .output import (
 )
 from .plotting import plot_design_overview
 from .pooling import PoolingResult, assign_primer_pools
-from .primer_design import PrimerPairDesign, apply_terminal_primer_reuse, design_primer_pair_for_window
+from .primer_design import (
+    PrimerPairDesign,
+    apply_terminal_primer_reuse,
+    design_guided_primer_pair_for_window,
+    design_primer_pair_for_window,
+)
 from .validation import validate_final_designs
 from .windows import AmpliconWindow, plan_amplicon_windows
 
@@ -192,6 +203,14 @@ def run_pipeline(config: DesignConfig, *, verbose: bool = False) -> int:
         record_id=config.record_id,
         concatenate_records=config.concatenate_records,
     )
+    resolved_guides = None
+    guide_primer_checks = None
+    if config.guide_primer_set is not None:
+        guide_amplicons = parse_guide_primer_set(config.guide_primer_set, config.guide_primer_format)
+        config.num_amplicons = len(guide_amplicons)
+        config.settings_notes.append(
+            f"guided mode: num_amplicons set from guide_primer_set ({config.num_amplicons} primer sets)"
+        )
     config.resolve_for_target_length(target.length)
     config.validate(target_length=target.length)
     logger.info("Loaded target %s (%s bp)", target.record_id, target.length)
@@ -207,7 +226,33 @@ def run_pipeline(config: DesignConfig, *, verbose: bool = False) -> int:
         logger.info("Concatenated FASTA records in input order: %s", ", ".join(target.source_records))
         logger.info(target.description)
 
-    windows = plan_amplicon_windows(target.length, config)
+    if config.guide_primer_set is not None:
+        windows, resolved_guides = resolve_guided_amplicons(
+            guide_amplicons,
+            target_length=target.length,
+            config=config,
+        )
+        guide_primer_checks = build_guide_primer_checks(
+            resolved_guides,
+            target_sequence=target.sequence,
+            config=config,
+        )
+        logger.info(
+            "Guided mode loaded %s primer set(s) from %s",
+            len(resolved_guides),
+            config.guide_primer_set,
+        )
+        for check in guide_primer_checks:
+            logger.info(
+                "Guide check set=%s direction=%s status=%s exact_matches=%s seed_matches=%s",
+                check.primer_set,
+                check.direction,
+                check.status,
+                check.old_exact_match_count,
+                check.old_3prime_seed_match_count,
+            )
+    else:
+        windows = plan_amplicon_windows(target.length, config)
     logger.info("Planned %s amplicon windows", len(windows))
     write_windows_preview(windows, config.outdir)
 
@@ -239,14 +284,25 @@ def run_pipeline(config: DesignConfig, *, verbose: bool = False) -> int:
 
     designs: list[PrimerPairDesign] = []
     used_sequences: set[str] = set()
+    guide_by_amplicon = {guide.amplicon_id: guide for guide in (resolved_guides or [])}
     for window in windows:
-        design = design_primer_pair_for_window(
-            target.sequence,
-            window,
-            config,
-            used_sequences=used_sequences,
-            logger=logger,
-        )
+        if window.amplicon_id in guide_by_amplicon:
+            design = design_guided_primer_pair_for_window(
+                target.sequence,
+                window,
+                guide_by_amplicon[window.amplicon_id],
+                config,
+                used_sequences=used_sequences,
+                logger=logger,
+            )
+        else:
+            design = design_primer_pair_for_window(
+                target.sequence,
+                window,
+                config,
+                used_sequences=used_sequences,
+                logger=logger,
+            )
         designs.append(design)
         if design.is_success and design.forward is not None and design.reverse is not None:
             used_sequences.add(design.forward.sequence)
@@ -254,13 +310,14 @@ def run_pipeline(config: DesignConfig, *, verbose: bool = False) -> int:
         elif design.is_success:
             logger.warning("%s marked pass without both primers; final validation will fail it.", design.amplicon_id)
 
-    designs = _refine_designs_once(
-        target_sequence=target.sequence,
-        windows=windows,
-        designs=designs,
-        config=config,
-        logger=logger,
-    )
+    if resolved_guides is None:
+        designs = _refine_designs_once(
+            target_sequence=target.sequence,
+            windows=windows,
+            designs=designs,
+            config=config,
+            logger=logger,
+        )
     designs = apply_terminal_primer_reuse(
         designs,
         config=config,
@@ -287,6 +344,14 @@ def run_pipeline(config: DesignConfig, *, verbose: bool = False) -> int:
             for conflict in pooling_result.unresolved_conflicts[:20]:
                 logger.error("Unresolved pool conflict: %s", conflict)
 
+    guided_redesign_records = None
+    if resolved_guides is not None and guide_primer_checks is not None:
+        guided_redesign_records = build_guided_redesign_records(
+            resolved_guides,
+            designs,
+            guide_primer_checks,
+        )
+
     write_all_outputs(
         designs=designs,
         summary=summary,
@@ -294,6 +359,8 @@ def run_pipeline(config: DesignConfig, *, verbose: bool = False) -> int:
         outdir=config.outdir,
         specificity_results=final_validation.specificity_results,
         pooling_result=pooling_result,
+        guide_primer_checks=guide_primer_checks,
+        guided_redesign_records=guided_redesign_records,
     )
     plot_design_overview(designs, coverage_values, target_length=target.length, outdir=config.outdir)
 
@@ -358,6 +425,11 @@ def main(
     min_coverage: Optional[int] = typer.Option(None, "--min-coverage", help="Minimum per-base theoretical amplicon coverage."),
     allow_3prime_terminal_skip: Optional[bool] = typer.Option(None, "--allow-3prime-terminal-skip/--no-allow-3prime-terminal-skip", help="Allow bounded upstream movement of the final reverse primer when the true 3-prime end is unprimeable."),
     max_3prime_terminal_skip: Optional[int] = typer.Option(None, "--max-3prime-terminal-skip", help="Maximum uncovered 3-prime tail allowed during terminal rescue."),
+    guide_primer_set: Optional[Path] = typer.Option(None, "--guide-primer-set", help="Existing SnapGene-style primer set to use as a coordinate guide."),
+    guide_primer_format: Optional[str] = typer.Option(None, "--guide-primer-format", help="Guide primer set format. Currently: snapgene."),
+    guide_max_shift: Optional[int] = typer.Option(None, "--guide-max-shift", help="Maximum allowed primer movement from guide coordinates."),
+    guide_initial_shift: Optional[int] = typer.Option(None, "--guide-initial-shift", help="First local rescue radius around guide coordinates."),
+    guide_keep_valid_exact: Optional[bool] = typer.Option(None, "--guide-keep-valid-exact/--no-guide-keep-valid-exact", help="Keep old primers only when they exact-bind uniquely and pass QC."),
     outdir: Optional[Path] = typer.Option(None, "--outdir", help="Output directory."),
     allow_ambiguous_primers: Optional[bool] = typer.Option(None, "--allow-ambiguous-primers/--no-allow-ambiguous-primers", help="Allow IUPAC ambiguity codes in primers."),
     allow_failed_designs: Optional[bool] = typer.Option(None, "--allow-failed-designs/--no-allow-failed-designs", help="Write failed primers to primers_order.tsv and exit zero if designs fail."),
@@ -387,6 +459,11 @@ def main(
         "min_coverage": min_coverage,
         "allow_3prime_terminal_skip": allow_3prime_terminal_skip,
         "max_3prime_terminal_skip": max_3prime_terminal_skip,
+        "guide_primer_set": guide_primer_set,
+        "guide_primer_format": guide_primer_format,
+        "guide_max_shift": guide_max_shift,
+        "guide_initial_shift": guide_initial_shift,
+        "guide_keep_valid_exact": guide_keep_valid_exact,
         "outdir": outdir,
         "allow_ambiguous_primers": allow_ambiguous_primers,
         "allow_failed_designs": allow_failed_designs,

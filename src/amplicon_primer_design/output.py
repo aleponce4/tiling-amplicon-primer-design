@@ -9,6 +9,7 @@ import yaml
 
 from .config import DesignConfig
 from .coverage import CoverageSummary
+from .guide import GuidePrimerCheck, GuidedRedesignRecord
 from .pooling import PoolingResult
 from .primer_design import PrimerCandidate, PrimerPairDesign
 from .specificity import PrimerSpecificityResult
@@ -127,6 +128,7 @@ def amplicon_rows(
             "tm_difference": _fmt(design.tm_difference),
             "overlap_with_previous_amplicon": overlap,
             "constraint_relaxation_used": design.constraint_relaxation_used,
+            "source": design.source,
             "pass_fail_status": design.status,
             "notes": design.notes,
         }
@@ -306,6 +308,7 @@ def write_amplicons_detailed(
         "tm_difference",
         "overlap_with_previous_amplicon",
         "constraint_relaxation_used",
+        "source",
         "pass_fail_status",
         "notes",
     ]
@@ -371,6 +374,20 @@ def write_pool_outputs(pooling: PoolingResult, outdir: Path) -> tuple[Path, Path
     return primer_pools, pool_summary, pool_interactions
 
 
+def write_guide_outputs(
+    *,
+    primer_checks: list[GuidePrimerCheck],
+    redesign_records: list[GuidedRedesignRecord],
+    outdir: Path,
+) -> tuple[Path, Path]:
+    guide_check = tables_dir(outdir) / "guide_primer_check.tsv"
+    pd.DataFrame([asdict(row) for row in primer_checks]).to_csv(guide_check, sep="\t", index=False)
+
+    redesign_summary = tables_dir(outdir) / "guided_redesign_summary.tsv"
+    pd.DataFrame([asdict(row) for row in redesign_records]).to_csv(redesign_summary, sep="\t", index=False)
+    return guide_check, redesign_summary
+
+
 def write_windows_preview(windows: list[AmpliconWindow], outdir: Path) -> Path:
     rows = [
         {
@@ -417,6 +434,8 @@ def write_all_outputs(
     outdir: Path,
     specificity_results: list[PrimerSpecificityResult] | None = None,
     pooling_result: PoolingResult | None = None,
+    guide_primer_checks: list[GuidePrimerCheck] | None = None,
+    guided_redesign_records: list[GuidedRedesignRecord] | None = None,
 ) -> None:
     ensure_output_layout(outdir)
     write_primers_order(designs, outdir, include_failed=config.allow_failed_designs)
@@ -427,6 +446,12 @@ def write_all_outputs(
         write_target_specificity(specificity_results, outdir)
     if pooling_result is not None:
         write_pool_outputs(pooling_result, outdir)
+    if guide_primer_checks is not None and guided_redesign_records is not None:
+        write_guide_outputs(
+            primer_checks=guide_primer_checks,
+            redesign_records=guided_redesign_records,
+            outdir=outdir,
+        )
     write_settings_used(config, designs, outdir)
     if config.bed_output:
         write_bed(designs, outdir)

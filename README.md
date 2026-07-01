@@ -36,6 +36,17 @@ Dry-run windows only:
 amplicon-primer-design --config examples/example_config.yaml --dry-run-windows-only
 ```
 
+Use an old SnapGene-style primer set as a coordinate guide:
+
+```bash
+amplicon-primer-design \
+  --config examples/example_config.yaml \
+  --guide-primer-set examples/example_primer_set.txt \
+  --outdir runs/guided_example
+```
+
+In guide mode, old primers are kept only if they exact-bind uniquely and pass QC. Otherwise the tool redesigns nearby.
+
 ## Defaults I Usually Want
 
 - Preset: `lab_tiled_1kb`
@@ -63,6 +74,8 @@ tables/
   primer_pools.tsv
   pool_summary.tsv
   pool_interactions.tsv
+  guide_primer_check.tsv
+  guided_redesign_summary.tsv
 plots/
   design_overview.png
   design_overview.pdf
@@ -91,4 +104,3 @@ Primer Set 1 - REV
 ```bash
 pytest
 ```
-
