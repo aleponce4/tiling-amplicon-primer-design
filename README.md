@@ -99,6 +99,8 @@ In guide mode, existing primers are preserved if they exact-bind uniquely and pa
 
 ## Main Outputs
 
+![Tiled Amplicon Design Overview](docs/images/design_overview.png)
+
 Outputs are saved under the specified run directory:
 
 ```text
