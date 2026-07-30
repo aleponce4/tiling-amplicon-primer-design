@@ -1,4 +1,7 @@
-from amplicon_primer_design.output import _oligo_molecular_weight_da, _snapgene_primer_name
+from amplicon_primer_design.output import (
+    _oligo_molecular_weight_da,
+    _snapgene_primer_name,
+)
 
 
 def test_snapgene_molecular_weight_matches_expected_formula():

@@ -8,12 +8,12 @@ from typing import Any
 from .config import DesignConfig
 from .guide import GuidePrimer, ResolvedGuideAmplicon, guide_match_summary
 from .primer_qc import (
-    calc_hairpin_tm,
     calc_end_stability_tm,
+    calc_hairpin_tm,
     calc_heterodimer_tm,
     calc_homodimer_tm,
-    calc_tm,
     calc_three_prime_end_stability,
+    calc_tm,
     gc_percent,
     max_homopolymer_run,
     primer_sequence_rejection_reason,

@@ -3,7 +3,6 @@ from amplicon_primer_design.primer_design import PrimerCandidate, PrimerPairDesi
 from amplicon_primer_design.validation import validate_final_designs
 from amplicon_primer_design.windows import AmpliconWindow
 
-
 TARGET = "ATGCCATTAACG" + ("AT" * 38) + "TCATTGGTACGC"
 FWD = "ATGCCATTAACG"
 REV = "GCGTACCAATGA"

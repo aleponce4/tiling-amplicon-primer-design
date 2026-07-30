@@ -8,7 +8,6 @@ from .config import ConfigError, DesignConfig
 from .primer_qc import normalize_sequence, reverse_complement
 from .windows import AmpliconWindow
 
-
 _SNAPGENE_NAME_RE = re.compile(r"Primer\s+Set\s*(?P<set>\d+)\s*-?\s*(?P<direction>FWD|REV)\b", re.IGNORECASE)
 _SNAPGENE_BIND_RE = re.compile(
     r"Binds\s+at:\s*(?P<a>[\d,]+)\s*(?P<arrow>->|<-)\s*(?P<b>[\d,]+)",

@@ -1,6 +1,9 @@
 import pytest
 
-from amplicon_primer_design.coverage import compute_coverage, compute_neighboring_overlaps
+from amplicon_primer_design.coverage import (
+    compute_coverage,
+    compute_neighboring_overlaps,
+)
 
 
 def test_coverage_summary_counts_uncovered_and_redundant_bases():

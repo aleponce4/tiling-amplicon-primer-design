@@ -1,15 +1,15 @@
 from __future__ import annotations
 
+from collections.abc import Iterable
 from dataclasses import asdict
 from pathlib import Path
-from typing import Iterable
 
 import pandas as pd
 import yaml
 
 from .config import DesignConfig
 from .coverage import CoverageSummary
-from .guide import GuidePrimerCheck, GuidedRedesignRecord
+from .guide import GuidedRedesignRecord, GuidePrimerCheck
 from .pooling import PoolingResult
 from .primer_design import PrimerCandidate, PrimerPairDesign
 from .specificity import PrimerSpecificityResult

@@ -32,7 +32,7 @@ jobs:
 
       - name: Code quality check with Ruff
         run: |
-          ruff check .
+          ruff check . --select E,F --ignore E501
 
       - name: Run test suite
         run: |

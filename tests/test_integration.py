@@ -1,9 +1,9 @@
 from pathlib import Path
-import pandas as pd
-import pytest
 
-from amplicon_primer_design.config import build_config
+import pandas as pd
+
 from amplicon_primer_design.cli import run_pipeline
+from amplicon_primer_design.config import build_config
 
 
 def test_full_pipeline_integration_run(tmp_path: Path):
