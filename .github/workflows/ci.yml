@@ -1,0 +1,46 @@
+name: CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  test:
+    name: Test & Validate
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install ruff pytest pandas numpy biopython pyfaidx typer PyYAML matplotlib primer3-py
+          pip install -e .
+
+      - name: Code quality check with Ruff
+        run: |
+          ruff check .
+
+      - name: Run test suite
+        run: |
+          pytest -v
+
+      - name: Run example CLI integration workflow
+        run: |
+          amplicon-primer-design --config examples/example_config.yaml --outdir runs/ci_example_run
+          test -f runs/ci_example_run/tables/primers_order.tsv
+          test -f runs/ci_example_run/tables/primer_pools.tsv
+          test -f runs/ci_example_run/plots/design_overview.png

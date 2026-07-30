@@ -1,8 +1,10 @@
 # Tiling Amplicon Primer Design
 
-Small Python CLI for tiled amplicon primer design.
+[![CI](https://github.com/aleponce4/tiling-amplicon-primer-design/actions/workflows/ci.yml/badge.svg)](https://github.com/aleponce4/tiling-amplicon-primer-design/actions/workflows/ci.yml)
 
-It takes one FASTA target, plans tiled amplicons, designs primers with Primer3, checks basic primer QC/specificity against the target, assigns primer pools, and writes order tables plus plots.
+General-purpose Python CLI for tiled amplicon primer design across viral and microbial target genomes.
+
+The tool parses a target sequence, plans overlapping amplicon windows for specified theoretical coverage, designs candidate primers with Primer3, performs thermodynamic QC and target specificity checks, assigns non-conflicting primer pools, and exports order tables, BED files, and summary plots.
 
 ## Setup
 
@@ -12,15 +14,17 @@ micromamba activate amplicon-primer-design
 pip install -e .
 ```
 
-`mamba` works too.
+Alternatively, standard `mamba` or `conda` can be used.
 
-## Run
+## Usage
+
+Run design with a configuration file:
 
 ```bash
 amplicon-primer-design --config examples/example_config.yaml
 ```
 
-Or:
+Run directly from CLI flags:
 
 ```bash
 amplicon-primer-design \
@@ -30,13 +34,13 @@ amplicon-primer-design \
   --bed-output
 ```
 
-Dry-run windows only:
+Dry-run window planning without primer design:
 
 ```bash
 amplicon-primer-design --config examples/example_config.yaml --dry-run-windows-only
 ```
 
-Use an old SnapGene-style primer set as a coordinate guide:
+Use an existing primer set as a coordinate guide:
 
 ```bash
 amplicon-primer-design \
@@ -45,24 +49,57 @@ amplicon-primer-design \
   --outdir runs/guided_example
 ```
 
-In guide mode, old primers are kept only if they exact-bind uniquely and pass QC. Otherwise the tool redesigns nearby.
+In guide mode, existing primers are preserved if they exact-bind uniquely and pass QC checks. Otherwise, localized redesign is performed near guide coordinates.
 
-## Defaults I Usually Want
+## Default Parameters (`lab_tiled_1kb` preset)
 
-- Preset: `lab_tiled_1kb`
-- Amplicons around 1 kb
-- About 2x theoretical coverage
-- Primer length around 19 nt
-- Primer3 / primer3-py for Tm and thermodynamic checks
-- Target specificity checked against the input FASTA
-- Primer pools: 4 first, then 5 or 6 if needed
-- 3-prime terminal rescue can move the last reverse primer upstream by up to 120 bp if the true end is not primeable
+- **Target amplicon size**: ~1,000 bp (850–1,150 bp range)
+- **Target coverage**: 2x per-base theoretical coverage
+- **Primer length**: 19 nt preferred (18–25 nt range)
+- **Thermodynamics**: Primer3 / `primer3-py` for Tm calculation ($57–63^\circ\text{C}$ range) and hairpin/dimer checks
+- **Target specificity**: Exact matching and 3'-seed multi-binding checks against the input FASTA sequence
+- **Multiplex pooling**: 4 initial pools (expanded up to 5 or 6 pools if cross-dimer conflicts arise)
+- **Terminal rescue**: Bounded 3'-terminal rescue allowing up to 120 bp upstream shift for the final reverse primer when the target end is unprimeable
 
-The 3-prime rescue does not amplify the skipped tail. The output reports the skipped bases.
+## Architecture & Data Flow
+
+```text
+[ Input FASTA ] ──> [ fasta.py: Sequence Parsing & Validation ]
+                           │
+                           ▼
+                 [ windows.py: Amplicon Window Planning ]
+                           │
+                           ▼
+                 [ primer_design.py: Primer3 Search & 3'-Terminal Rescue ]
+                           │
+                           ▼
+                 [ primer_qc.py & specificity.py: Tm / GC / Seed Checks ]
+                           │
+                           ▼
+                 [ pooling.py: Interaction Graph & Multiplex Pool Assignment ]
+                           │
+                           ▼
+                 [ output.py & plotting.py: TSV, BED & Matplotlib Visualizations ]
+```
+
+### Core Module Breakdown
+
+- `config.py`: Preset management (`lab_tiled_1kb`), YAML configuration parsing, and parameter validation.
+- `fasta.py`: FASTA file reading, sequence concatenation, and IUPAC base validation.
+- `windows.py`: Calculates amplicon target sizes, tile overlaps, and per-lane window distributions.
+- `primer_design.py`: Wraps `primer3-py` to generate candidate pairs per window with terminal rescue logic.
+- `primer_qc.py` & `specificity.py`: Evaluates thermodynamic properties and screens for multi-binding off-targets within the sequence.
+- `pooling.py`: Constructs primer interaction graphs and allocates non-interfering primers into multiplex pools.
+- `output.py` & `plotting.py`: Generates structured order TSVs, SnapGene primer files, BED tracks, settings records, and summary plots.
+
+## Coordinate Conventions
+
+- **TSV Tables & SnapGene Outputs**: Use **1-based inclusive** coordinates (`start`, `end`).
+- **BED Output (`amplicons.bed`)**: Uses standard **0-based half-open** coordinates (`chrom`, `chromStart`, `chromEnd`).
 
 ## Main Outputs
 
-Outputs are written under the selected run directory:
+Outputs are saved under the specified run directory:
 
 ```text
 tables/
@@ -85,22 +122,19 @@ logs/
   run.log
 ```
 
-`snapgene_primers.txt` uses names like:
+## Testing & Quality Assurance
 
-```text
-Primer Set 1 - FWD
-Primer Set 1 - REV
-```
-
-## Notes
-
-- Coordinates in TSV/SnapGene-style output are 1-based.
-- BED output is 0-based half-open.
-- Primer quality is computational only. It does not guarantee wet-lab performance.
-- Off-target specificity outside the provided FASTA is not checked yet.
-
-## Tests
+Run the test suite with `pytest`:
 
 ```bash
 pytest
 ```
+
+The test suite includes:
+- Unit tests covering configuration, window allocation, FASTA parsing, thermodynamic QC, pooling, and specificity checks.
+- Integration tests executing full end-to-end design runs on reference sequences.
+
+## Limitations
+
+- Primer evaluation is computational. Wet-lab performance (e.g., amplification efficiency, reaction kinetics) requires experimental validation.
+- Target specificity screening is limited to the provided input FASTA. External host background screening (e.g., human genome off-target binding) is not performed by this package.
