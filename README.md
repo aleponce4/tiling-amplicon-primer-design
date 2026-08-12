@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/aleponce4/tiling-amplicon-primer-design/actions/workflows/ci.yml/badge.svg)](https://github.com/aleponce4/tiling-amplicon-primer-design/actions/workflows/ci.yml)
 
-General-purpose Python CLI for tiled amplicon primer design across viral and microbial target genomes.
+Python CLI for tiled amplicon primer design across small viral genomes. The defaults and the test suite target genomes in roughly the 5-30 kb range; nothing in the pipeline is organism-specific, but larger or repeat-rich genomes have not been tested.
 
 The tool parses a target sequence, plans overlapping amplicon windows for specified theoretical coverage, designs candidate primers with Primer3, performs thermodynamic QC and target specificity checks, assigns non-conflicting primer pools, and exports order tables, BED files, and summary plots.
 
@@ -55,8 +55,8 @@ In guide mode, existing primers are preserved if they exact-bind uniquely and pa
 
 - **Target amplicon size**: ~1,000 bp (850–1,150 bp range)
 - **Target coverage**: 2x per-base theoretical coverage
-- **Primer length**: 19 nt preferred (18–25 nt range)
-- **Thermodynamics**: Primer3 / `primer3-py` for Tm calculation ($57–63^\circ\text{C}$ range) and hairpin/dimer checks
+- **Primer length**: 19 nt preferred (16–23 nt range, relaxing to 15–24 nt when a window is hard to prime)
+- **Thermodynamics**: Primer3 / `primer3-py` for Tm calculation (55–65 °C allowed, 58–62 °C optimal) and hairpin/dimer checks
 - **Target specificity**: Exact matching and 3'-seed multi-binding checks against the input FASTA sequence
 - **Multiplex pooling**: 4 initial pools (expanded up to 5 or 6 pools if cross-dimer conflicts arise)
 - **Terminal rescue**: Bounded 3'-terminal rescue allowing up to 120 bp upstream shift for the final reverse primer when the target end is unprimeable
@@ -126,17 +126,40 @@ logs/
 
 ## Testing & Quality Assurance
 
-Run the test suite with `pytest`:
+Install the development extras, then run the test suite and the linter:
 
 ```bash
+pip install -e ".[dev]"
 pytest
+ruff check .
 ```
+
+The ruff rules live in `pyproject.toml`, so a local `ruff check .` enforces exactly what CI enforces.
 
 The test suite includes:
 - Unit tests covering configuration, window allocation, FASTA parsing, thermodynamic QC, pooling, and specificity checks.
 - Integration tests executing full end-to-end design runs on reference sequences.
 
+## Documentation
+
+- [Design notes](docs/design-notes.md): what the tool does, the window-planning algorithm, QC and final validation, the pooling strategy, and why the default parameters are what they are.
+- [Future improvements](docs/future_improvements.md): ideas that are not implemented.
+- [Known issues](docs/known_issues.md): reproducible bugs and their status.
+
 ## Limitations
 
 - Primer evaluation is computational. Wet-lab performance (e.g., amplification efficiency, reaction kinetics) requires experimental validation.
 - Target specificity screening is limited to the provided input FASTA. External host background screening (e.g., human genome off-target binding) is not performed by this package.
+- Only small viral genomes have been tested. Larger, repetitive, or highly polymorphic targets may need different presets and are not covered by the test suite.
+
+## Credits
+
+Primer design and all thermodynamic calculations are performed by [Primer3](https://primer3.org/) through the [`primer3-py`](https://github.com/libnano/primer3-py) bindings. This package plans windows, applies QC, pools, and reports; Primer3 does the primer search itself.
+
+> Untergasser A, Cutcutache I, Koressaar T, Ye J, Faircloth BC, Remm M, Rozen SG. Primer3 — new capabilities and interfaces. *Nucleic Acids Research* 2012;40(15):e115.
+
+FASTA parsing uses [Biopython](https://biopython.org/).
+
+## License
+
+Released under the MIT License. See [LICENSE](LICENSE).
