@@ -2,8 +2,15 @@ from __future__ import annotations
 
 from pathlib import Path
 
-import matplotlib.pyplot as plt
+import matplotlib
 import numpy as np
+
+# Figures are only ever written to disk, never shown, so use the non-interactive
+# backend. Without this, an unusable GUI backend (headless CI, a broken Tk install)
+# turns plotting into a hard error at the very end of a long run.
+matplotlib.use("Agg")
+
+import matplotlib.pyplot as plt  # noqa: E402  (must follow the backend selection)
 
 from .output import plots_dir
 from .primer_design import PrimerPairDesign
