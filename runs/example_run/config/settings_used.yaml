@@ -9,10 +9,6 @@ min_amplicon_size: 850
 max_amplicon_size: 1150
 end_min_amplicon_size: 400
 end_max_amplicon_size: 1150
-planned_start_spacing: auto
-enforce_first_base_covered: true
-enforce_last_base_covered: true
-prefer_uniform_coverage: true
 min_primer_length: 16
 max_primer_length: 23
 preferred_primer_length: 19
@@ -36,9 +32,6 @@ require_gc_clamp: false
 max_homopolymer_length: 4
 allow_ambiguous_primers: false
 allow_duplicate_primers: true
-flag_duplicate_primers: true
-allow_alternative_primers: true
-max_alternatives_per_amplicon: 3
 max_self_any_th: 45.0
 max_self_end_th: 35.0
 max_pair_compl_any_th: 45.0
@@ -55,7 +48,6 @@ wt_gc_percent_gt: 0.25
 wt_tm_lt: 2.0
 wt_tm_gt: 2.0
 specificity_3prime_seed_length: 12
-fail_on_full_length_multi_bind: true
 fail_on_3prime_seed_multi_bind: true
 min_primer_pools: 4
 max_primer_pools: 6
@@ -63,6 +55,11 @@ pool_overlap_conflict_bp: 1
 pool_shared_primer_conflict: true
 allow_3prime_terminal_skip: true
 max_3prime_terminal_skip: 120
+guide_primer_set: null
+guide_primer_format: snapgene
+guide_max_shift: 200
+guide_initial_shift: 50
+guide_keep_valid_exact: true
 chemistry:
   mv_conc: 50.0
   dv_conc: 1.5
@@ -75,9 +72,6 @@ outdir: runs\example_run
 allow_failed_designs: false
 bed_output: true
 dry_run_windows_only: false
-max_hairpin_tm: 45.0
-max_homodimer_tm: 45.0
-max_heterodimer_tm: 45.0
 primer_search_flank: 80
 max_coverage_cv: 0.75
 primer3_num_return: 12
@@ -85,7 +79,5 @@ settings_notes:
 - 'target_amplicon_size auto resolved from target_length=11521, min_coverage=2, num_amplicons=25:
   raw=921.7, practical=1000, resolved=1000'
 constraint_relaxations_used_by_amplicon:
-  Amplicon_001: strict;primer_length=20
-  Amplicon_002: strict;primer_length=20
-  Amplicon_024: three_prime_terminal_shifted;primer_length=22
-  Amplicon_025: three_prime_terminal_shifted;primer_length=22
+  Amplicon_024: strict;primer_length=20
+  Amplicon_025: strict;primer_length=20

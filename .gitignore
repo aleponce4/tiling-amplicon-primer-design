@@ -12,3 +12,6 @@ runs/*
 !runs/.gitkeep
 !runs/example_run/
 !runs/example_run/**
+
+# The example run PNG duplicates docs/images/design_overview.png byte for byte
+runs/example_run/plots/design_overview.png
