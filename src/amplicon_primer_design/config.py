@@ -41,14 +41,9 @@ class ChemistryConfig:
 
 
 COMMON_QC_SETTINGS: dict[str, Any] = {
-    "planned_start_spacing": "auto",
-    "enforce_first_base_covered": True,
-    "enforce_last_base_covered": True,
-    "prefer_uniform_coverage": True,
     "max_homopolymer_length": 4,
     "allow_ambiguous_primers": False,
     "allow_duplicate_primers": True,
-    "flag_duplicate_primers": True,
     "prefer_gc_clamp": False,
     "gc_clamp_last_n_bases": 5,
     "gc_clamp_min_gc": 1,
@@ -70,7 +65,6 @@ COMMON_QC_SETTINGS: dict[str, Any] = {
     "wt_tm_lt": 2.0,
     "wt_tm_gt": 2.0,
     "specificity_3prime_seed_length": 12,
-    "fail_on_full_length_multi_bind": True,
     "fail_on_3prime_seed_multi_bind": True,
     "min_primer_pools": 4,
     "max_primer_pools": 6,
@@ -108,8 +102,6 @@ PRESETS: dict[str, dict[str, Any]] = {
         "max_tm_difference": 2.0,
         "relaxed_max_tm_difference": 4.0,
         "prefer_gc_clamp": True,
-        "allow_alternative_primers": True,
-        "max_alternatives_per_amplicon": 3,
     },
     "legacy_tiled_1kb": {
         **COMMON_QC_SETTINGS,
@@ -135,8 +127,6 @@ PRESETS: dict[str, dict[str, Any]] = {
         "max_primer_tm": 64.0,
         "max_tm_difference": 2.0,
         "relaxed_max_tm_difference": 3.5,
-        "allow_alternative_primers": False,
-        "max_alternatives_per_amplicon": 0,
     },
 }
 
@@ -154,10 +144,6 @@ class DesignConfig:
     max_amplicon_size: int = 1150
     end_min_amplicon_size: int = 400
     end_max_amplicon_size: int = 1150
-    planned_start_spacing: int | str = "auto"
-    enforce_first_base_covered: bool = True
-    enforce_last_base_covered: bool = True
-    prefer_uniform_coverage: bool = True
     min_primer_length: int = 16
     max_primer_length: int = 23
     preferred_primer_length: int = 19
@@ -181,9 +167,6 @@ class DesignConfig:
     max_homopolymer_length: int = 4
     allow_ambiguous_primers: bool = False
     allow_duplicate_primers: bool = True
-    flag_duplicate_primers: bool = True
-    allow_alternative_primers: bool = True
-    max_alternatives_per_amplicon: int = 3
     max_self_any_th: float = 45.0
     max_self_end_th: float = 35.0
     max_pair_compl_any_th: float = 45.0
@@ -200,7 +183,6 @@ class DesignConfig:
     wt_tm_lt: float = 2.0
     wt_tm_gt: float = 2.0
     specificity_3prime_seed_length: int = 12
-    fail_on_full_length_multi_bind: bool = True
     fail_on_3prime_seed_multi_bind: bool = True
     min_primer_pools: int = 4
     max_primer_pools: int = 6
@@ -220,9 +202,6 @@ class DesignConfig:
     allow_failed_designs: bool = False
     bed_output: bool = False
     dry_run_windows_only: bool = False
-    max_hairpin_tm: float = 45.0
-    max_homodimer_tm: float = 45.0
-    max_heterodimer_tm: float = 45.0
     primer_search_flank: int = 80
     max_coverage_cv: float = 0.75
     primer3_num_return: int = 12
@@ -427,10 +406,49 @@ def _copy_mapped_values(source: dict[str, Any], destination: dict[str, Any], map
             destination[dst] = source[src]
 
 
+def _section_mapping(
+    data: dict[str, Any],
+    section: str,
+    mapping: dict[str, str],
+    extra_keys: tuple[str, ...] = (),
+) -> dict[str, Any]:
+    """Pop a nested config section and return its flattened values.
+
+    A key that is not part of the section mapping is an error. Dropping an
+    unrecognised key silently would leave the user believing a setting took
+    effect when it never reached the design.
+    """
+    raw = data.pop(section, None)
+    if raw is None:
+        return {}
+    if not isinstance(raw, dict):
+        raise ConfigError(f"Config section '{section}' must be a mapping of settings.")
+    allowed = set(mapping) | set(extra_keys)
+    unknown = sorted(set(raw) - allowed)
+    if unknown:
+        raise ConfigError(
+            f"Unknown key(s) in config section '{section}': {', '.join(unknown)}. "
+            f"Supported keys: {', '.join(sorted(allowed))}."
+        )
+    flattened: dict[str, Any] = {}
+    _copy_mapped_values(raw, flattened, mapping)
+    return flattened
+
+
+def _build_chemistry(values: dict[str, Any]) -> ChemistryConfig:
+    unknown = sorted(set(values) - set(ChemistryConfig.__dataclass_fields__))
+    if unknown:
+        raise ConfigError(
+            f"Unknown key(s) in config section 'chemistry': {', '.join(unknown)}. "
+            f"Supported keys: {', '.join(sorted(ChemistryConfig.__dataclass_fields__))}."
+        )
+    return ChemistryConfig(**values)
+
+
 def normalize_config_keys(data: dict[str, Any]) -> dict[str, Any]:
     normalized = dict(data)
     if isinstance(normalized.get("chemistry"), dict):
-        normalized["chemistry"] = ChemistryConfig(**normalized["chemistry"])
+        normalized["chemistry"] = _build_chemistry(normalized["chemistry"])
     if "target_amplicon_size" in normalized:
         normalized["target_amplicon_size"] = _normalize_target_amplicon_size(normalized["target_amplicon_size"])
     _apply_range_alias(normalized, "allowed_amplicon_size_range", "min_amplicon_size", "max_amplicon_size")
@@ -451,142 +469,159 @@ def normalize_config_keys(data: dict[str, Any]) -> dict[str, Any]:
 
 def _flatten_nested_config(data: dict[str, Any]) -> dict[str, Any]:
     flattened: dict[str, Any] = {}
-    amplicon = data.pop("amplicon_design", None)
-    if isinstance(amplicon, dict):
-        mapping = {
-            "target_amplicon_size": "target_amplicon_size",
-            "fallback_target_amplicon_size": "fallback_target_amplicon_size",
-            "min_per_base_coverage": "min_coverage",
-            "planned_start_spacing": "planned_start_spacing",
-            "enforce_first_base_covered": "enforce_first_base_covered",
-            "enforce_last_base_covered": "enforce_last_base_covered",
-            "prefer_uniform_coverage": "prefer_uniform_coverage",
-            "allow_3prime_terminal_skip": "allow_3prime_terminal_skip",
-            "max_3prime_terminal_skip": "max_3prime_terminal_skip",
-        }
-        _copy_mapped_values(amplicon, flattened, mapping)
-        if amplicon.get("allowed_amplicon_size_range") is not None:
-            lo, hi = amplicon["allowed_amplicon_size_range"]
+
+    amplicon_raw = data.get("amplicon_design")
+    flattened.update(
+        _section_mapping(
+            data,
+            "amplicon_design",
+            {
+                "target_amplicon_size": "target_amplicon_size",
+                "fallback_target_amplicon_size": "fallback_target_amplicon_size",
+                "min_per_base_coverage": "min_coverage",
+                "allow_3prime_terminal_skip": "allow_3prime_terminal_skip",
+                "max_3prime_terminal_skip": "max_3prime_terminal_skip",
+            },
+            extra_keys=("allowed_amplicon_size_range", "end_amplicon_size_range"),
+        )
+    )
+    if isinstance(amplicon_raw, dict):
+        if amplicon_raw.get("allowed_amplicon_size_range") is not None:
+            lo, hi = amplicon_raw["allowed_amplicon_size_range"]
             flattened["min_amplicon_size"] = lo
             flattened["max_amplicon_size"] = hi
-        if amplicon.get("end_amplicon_size_range") is not None:
-            lo, hi = amplicon["end_amplicon_size_range"]
+        if amplicon_raw.get("end_amplicon_size_range") is not None:
+            lo, hi = amplicon_raw["end_amplicon_size_range"]
             flattened["end_min_amplicon_size"] = lo
             flattened["end_max_amplicon_size"] = hi
 
-    primer_length = data.pop("primer_length", None)
-    if isinstance(primer_length, dict):
-        mapping = {
-            "min": "min_primer_length",
-            "opt": "preferred_primer_length",
-            "max": "max_primer_length",
-            "relaxed_min": "relaxed_min_primer_length",
-            "relaxed_max": "relaxed_max_primer_length",
-        }
-        _copy_mapped_values(primer_length, flattened, mapping)
+    flattened.update(
+        _section_mapping(
+            data,
+            "primer_length",
+            {
+                "min": "min_primer_length",
+                "opt": "preferred_primer_length",
+                "max": "max_primer_length",
+                "relaxed_min": "relaxed_min_primer_length",
+                "relaxed_max": "relaxed_max_primer_length",
+            },
+        )
+    )
 
-    primer_gc = data.pop("primer_gc", None)
-    if isinstance(primer_gc, dict):
-        mapping = {
-            "min": "min_primer_gc",
-            "opt_min": "optimal_gc_low",
-            "opt_max": "optimal_gc_high",
-            "max": "max_primer_gc",
-        }
-        _copy_mapped_values(primer_gc, flattened, mapping)
+    flattened.update(
+        _section_mapping(
+            data,
+            "primer_gc",
+            {
+                "min": "min_primer_gc",
+                "opt_min": "optimal_gc_low",
+                "opt_max": "optimal_gc_high",
+                "max": "max_primer_gc",
+            },
+        )
+    )
 
-    primer_tm = data.pop("primer_tm", None)
-    if isinstance(primer_tm, dict):
-        mapping = {
-            "min": "min_primer_tm",
-            "opt_min": "optimal_tm_low",
-            "opt_max": "optimal_tm_high",
-            "max": "max_primer_tm",
-        }
-        _copy_mapped_values(primer_tm, flattened, mapping)
+    flattened.update(
+        _section_mapping(
+            data,
+            "primer_tm",
+            {
+                "min": "min_primer_tm",
+                "opt_min": "optimal_tm_low",
+                "opt_max": "optimal_tm_high",
+                "max": "max_primer_tm",
+            },
+        )
+    )
 
-    pair_tm = data.pop("primer_pair_tm_difference", None)
-    if isinstance(pair_tm, dict):
-        if "preferred_max" in pair_tm:
-            flattened["max_tm_difference"] = pair_tm["preferred_max"]
-        if "relaxed_max" in pair_tm:
-            flattened["relaxed_max_tm_difference"] = pair_tm["relaxed_max"]
+    flattened.update(
+        _section_mapping(
+            data,
+            "primer_pair_tm_difference",
+            {
+                "preferred_max": "max_tm_difference",
+                "relaxed_max": "relaxed_max_tm_difference",
+            },
+        )
+    )
 
-    gc_clamp = data.pop("gc_clamp", None)
-    if isinstance(gc_clamp, dict):
-        mapping = {
-            "prefer": "prefer_gc_clamp",
-            "last_n_bases": "gc_clamp_last_n_bases",
-            "min_gc_in_last_n": "gc_clamp_min_gc",
-            "max_gc_in_last_n": "gc_clamp_max_gc",
-        }
-        _copy_mapped_values(gc_clamp, flattened, mapping)
-        if "do_not_require" in gc_clamp:
-            flattened["require_gc_clamp"] = not bool(gc_clamp["do_not_require"])
-        if "require" in gc_clamp:
-            flattened["require_gc_clamp"] = bool(gc_clamp["require"])
+    gc_clamp_raw = data.get("gc_clamp")
+    flattened.update(
+        _section_mapping(
+            data,
+            "gc_clamp",
+            {
+                "prefer": "prefer_gc_clamp",
+                "last_n_bases": "gc_clamp_last_n_bases",
+                "min_gc_in_last_n": "gc_clamp_min_gc",
+                "max_gc_in_last_n": "gc_clamp_max_gc",
+            },
+            extra_keys=("do_not_require", "require"),
+        )
+    )
+    if isinstance(gc_clamp_raw, dict):
+        if "do_not_require" in gc_clamp_raw:
+            flattened["require_gc_clamp"] = not bool(gc_clamp_raw["do_not_require"])
+        if "require" in gc_clamp_raw:
+            flattened["require_gc_clamp"] = bool(gc_clamp_raw["require"])
 
-    homopolymer = data.pop("homopolymer", None)
-    if isinstance(homopolymer, dict) and "max_length" in homopolymer:
-        flattened["max_homopolymer_length"] = homopolymer["max_length"]
+    flattened.update(_section_mapping(data, "homopolymer", {"max_length": "max_homopolymer_length"}))
+    flattened.update(_section_mapping(data, "ambiguous_bases", {"allow": "allow_ambiguous_primers"}))
+    flattened.update(_section_mapping(data, "duplicate_primers", {"allow": "allow_duplicate_primers"}))
 
-    ambiguity = data.pop("ambiguous_bases", None)
-    if isinstance(ambiguity, dict) and "allow" in ambiguity:
-        flattened["allow_ambiguous_primers"] = ambiguity["allow"]
+    flattened.update(
+        _section_mapping(
+            data,
+            "specificity",
+            {
+                "three_prime_seed_length": "specificity_3prime_seed_length",
+                "fail_on_3prime_seed_multi_bind": "fail_on_3prime_seed_multi_bind",
+            },
+        )
+    )
 
-    duplicate = data.pop("duplicate_primers", None)
-    if isinstance(duplicate, dict):
-        if "allow" in duplicate:
-            flattened["allow_duplicate_primers"] = duplicate["allow"]
-        if "flag_in_output" in duplicate:
-            flattened["flag_duplicate_primers"] = duplicate["flag_in_output"]
+    flattened.update(
+        _section_mapping(
+            data,
+            "pooling",
+            {
+                "min_pools": "min_primer_pools",
+                "max_pools": "max_primer_pools",
+                "overlap_conflict_bp": "pool_overlap_conflict_bp",
+                "shared_primer_conflict": "pool_shared_primer_conflict",
+            },
+        )
+    )
 
-    alternatives = data.pop("alternative_primers", None)
-    if isinstance(alternatives, dict):
-        if "allow" in alternatives:
-            flattened["allow_alternative_primers"] = alternatives["allow"]
-        if "max_alternatives_per_amplicon" in alternatives:
-            flattened["max_alternatives_per_amplicon"] = alternatives["max_alternatives_per_amplicon"]
+    flattened.update(
+        _section_mapping(
+            data,
+            "guide",
+            {
+                "primer_set": "guide_primer_set",
+                "primer_format": "guide_primer_format",
+                "max_shift": "guide_max_shift",
+                "initial_shift": "guide_initial_shift",
+                "keep_valid_exact": "guide_keep_valid_exact",
+            },
+        )
+    )
 
-    specificity = data.pop("specificity", None)
-    if isinstance(specificity, dict):
-        mapping = {
-            "three_prime_seed_length": "specificity_3prime_seed_length",
-            "fail_on_full_length_multi_bind": "fail_on_full_length_multi_bind",
-            "fail_on_3prime_seed_multi_bind": "fail_on_3prime_seed_multi_bind",
-        }
-        _copy_mapped_values(specificity, flattened, mapping)
-
-    pooling = data.pop("pooling", None)
-    if isinstance(pooling, dict):
-        mapping = {
-            "min_pools": "min_primer_pools",
-            "max_pools": "max_primer_pools",
-            "overlap_conflict_bp": "pool_overlap_conflict_bp",
-            "shared_primer_conflict": "pool_shared_primer_conflict",
-        }
-        _copy_mapped_values(pooling, flattened, mapping)
-
-    guide = data.pop("guide", None)
-    if isinstance(guide, dict):
-        mapping = {
-            "primer_set": "guide_primer_set",
-            "primer_format": "guide_primer_format",
-            "max_shift": "guide_max_shift",
-            "initial_shift": "guide_initial_shift",
-            "keep_valid_exact": "guide_keep_valid_exact",
-        }
-        _copy_mapped_values(guide, flattened, mapping)
-
-    thermodynamics = data.pop("thermodynamics", None)
-    if isinstance(thermodynamics, dict):
-        flattened.update(thermodynamics)
+    thermodynamics_mapping = {
+        name: name
+        for name in DesignConfig.__dataclass_fields__
+        if name.startswith(("max_self_", "max_pair_", "max_hairpin_", "max_end_", "wt_", "pair_wt_"))
+    }
+    flattened.update(_section_mapping(data, "thermodynamics", thermodynamics_mapping))
 
     chemistry = data.pop("chemistry", None)
     if isinstance(chemistry, dict):
-        flattened["chemistry"] = ChemistryConfig(**chemistry)
+        flattened["chemistry"] = _build_chemistry(chemistry)
     elif isinstance(chemistry, ChemistryConfig):
         flattened["chemistry"] = chemistry
+    elif chemistry is not None:
+        raise ConfigError("Config section 'chemistry' must be a mapping of settings.")
 
     if "target_amplicon_size" in flattened:
         flattened["target_amplicon_size"] = _normalize_target_amplicon_size(flattened["target_amplicon_size"])

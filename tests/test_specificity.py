@@ -1,4 +1,6 @@
-from amplicon_primer_design.config import DesignConfig
+import pytest
+
+from amplicon_primer_design.config import ConfigError, DesignConfig, build_config
 from amplicon_primer_design.specificity import scan_primer_specificity
 
 
@@ -38,21 +40,15 @@ def test_multiple_full_length_sites_fail():
     assert "multiple_full_length_target_matches" in result.reasons
 
 
-def test_multiple_full_length_sites_are_hard_fail_even_if_config_disables_flag():
-    config = DesignConfig(
-        fasta="target.fasta",
-        specificity_3prime_seed_length=4,
-        fail_on_full_length_multi_bind=False,
-    )
-    result = scan_primer_specificity(
-        _Primer("CCCC"),
-        amplicon_id="Amplicon_001",
-        target_sequence="AAAACCCCAAAACCCC",
-        config=config,
-    )
-
-    assert not result.is_pass
-    assert "multiple_full_length_target_matches" in result.reasons
+def test_full_length_multi_binding_has_no_config_escape_hatch():
+    """Multiple full-length binding sites are a hard failure; no setting turns that off."""
+    with pytest.raises(ConfigError, match="fail_on_full_length_multi_bind"):
+        build_config(
+            file_data={
+                "fasta": "target.fasta",
+                "specificity": {"fail_on_full_length_multi_bind": False},
+            }
+        )
 
 
 def test_multiple_three_prime_seed_sites_fail():

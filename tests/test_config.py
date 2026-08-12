@@ -1,4 +1,6 @@
-from amplicon_primer_design.config import build_config
+import pytest
+
+from amplicon_primer_design.config import ConfigError, build_config
 
 
 def test_lab_tiled_1kb_is_default_preset():
@@ -35,7 +37,7 @@ def test_nested_lab_preset_yaml_shape_is_supported():
             },
             "primer_length": {"min": 16, "opt": 19, "max": 23, "relaxed_min": 15, "relaxed_max": 24},
             "primer_gc": {"min": 35, "opt_min": 45, "opt_max": 60, "max": 67},
-            "primer_tm": {"min": 55, "opt_min": 58, "opt_max": 62, "max": 65, "calculate_with": "primer3"},
+            "primer_tm": {"min": 55, "opt_min": 58, "opt_max": 62, "max": 65},
             "primer_pair_tm_difference": {"preferred_max": 2.0, "relaxed_max": 4.0},
             "gc_clamp": {
                 "prefer": True,
@@ -46,8 +48,7 @@ def test_nested_lab_preset_yaml_shape_is_supported():
             },
             "homopolymer": {"max_length": 4},
             "ambiguous_bases": {"allow": False},
-            "duplicate_primers": {"allow": True, "flag_in_output": True},
-            "alternative_primers": {"allow": True, "max_alternatives_per_amplicon": 3},
+            "duplicate_primers": {"allow": True},
         }
     )
 
@@ -55,6 +56,42 @@ def test_nested_lab_preset_yaml_shape_is_supported():
     assert config.primer_tm_range == (55, 65)
     assert (config.optimal_gc_low, config.optimal_gc_high) == (45, 60)
     assert config.require_gc_clamp is False
+
+
+def test_unknown_key_in_nested_section_is_rejected():
+    with pytest.raises(ConfigError) as excinfo:
+        build_config(
+            file_data={
+                "fasta": "target.fasta",
+                "specificity": {"three_prime_seed_length": 12, "fail_3prime_seed_multi_binding": True},
+            }
+        )
+
+    message = str(excinfo.value)
+    assert "specificity" in message
+    assert "fail_3prime_seed_multi_binding" in message
+
+
+def test_unknown_top_level_key_is_rejected():
+    with pytest.raises(ConfigError, match="not_a_real_setting"):
+        build_config(file_data={"fasta": "target.fasta", "not_a_real_setting": 7})
+
+
+def test_unknown_chemistry_key_is_rejected():
+    with pytest.raises(ConfigError, match="chemistry"):
+        build_config(file_data={"fasta": "target.fasta", "chemistry": {"mv_conc": 50.0, "salt": 1.0}})
+
+
+def test_example_config_file_is_accepted():
+    from pathlib import Path
+
+    from amplicon_primer_design.config import load_config_file
+
+    config = build_config(file_data=load_config_file(Path("examples/example_config.yaml")))
+
+    assert config.preset == "lab_tiled_1kb"
+    assert config.specificity_3prime_seed_length == 12
+    assert config.fail_on_3prime_seed_multi_bind is True
 
 
 def test_legacy_tiled_1kb_preset_remains_available():

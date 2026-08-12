@@ -15,7 +15,7 @@ chemistry:
   dmso_conc: 0.0
 specificity:
   three_prime_seed_length: 12
-  fail_3prime_seed_multi_binding: true
+  fail_on_3prime_seed_multi_bind: true
 pooling:
   min_pools: 4
   max_pools: 6
