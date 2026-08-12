@@ -14,19 +14,27 @@ dependencies = [
     "pandas",
     "numpy",
     "matplotlib",
-    "pyfaidx",
     "typer",
     "PyYAML",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest>=7.4", "ruff>=0.6"]
 
 [project.scripts]
 amplicon-primer-design = "amplicon_primer_design.cli:app"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.ruff]
+target-version = "py310"
+
+[tool.ruff.lint]
+# Kept in step with CI: a bare `ruff check .` must enforce exactly what the
+# workflow enforces. Line length is left to reviewer judgement.
+select = ["E", "F"]
+ignore = ["E501"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

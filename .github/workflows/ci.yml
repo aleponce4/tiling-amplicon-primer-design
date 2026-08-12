@@ -27,12 +27,11 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install ruff pytest pandas numpy biopython pyfaidx typer PyYAML matplotlib primer3-py
-          pip install -e .
+          pip install -e ".[dev]"
 
       - name: Code quality check with Ruff
         run: |
-          ruff check . --select E,F --ignore E501
+          ruff check .
 
       - name: Run test suite
         run: |

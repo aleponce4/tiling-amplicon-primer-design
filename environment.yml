@@ -3,16 +3,19 @@ channels:
   - conda-forge
   - bioconda
   - defaults
+# Lower bounds are versions the tool is known to work with; upper bounds stop the
+# next major release from silently entering the environment. Last verified with
+# python 3.11.2, primer3-py 2.3.0, biopython 1.88, pandas 2.2.2, numpy 2.1.0,
+# matplotlib 3.9.2, typer 0.27.1, pyyaml 6.0.2, pytest 9.1.1, ruff 0.16.2.
 dependencies:
-  - python>=3.10
-  - primer3-py
-  - biopython
-  - pandas
-  - numpy
-  - matplotlib
-  - pyfaidx
-  - typer
-  - pyyaml
-  - pytest
+  - python >=3.10,<3.13
+  - primer3-py >=2.0,<3
+  - biopython >=1.81,<2
+  - pandas >=2.0,<3
+  - numpy >=1.24,<3
+  - matplotlib >=3.7,<4
+  - typer >=0.9,<1
+  - pyyaml >=6.0,<7
+  - pytest >=7.4,<10
+  - ruff >=0.6,<1
   - pip
-
