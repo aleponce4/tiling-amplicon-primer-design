@@ -8,6 +8,7 @@ from typing import Any
 from .config import DesignConfig
 from .guide import GuidePrimer, ResolvedGuideAmplicon, guide_match_summary
 from .primer_qc import (
+    Primer3NotAvailableError,
     calc_end_stability_tm,
     calc_hairpin_tm,
     calc_heterodimer_tm,
@@ -15,6 +16,7 @@ from .primer_qc import (
     calc_three_prime_end_stability,
     calc_tm,
     gc_percent,
+    load_primer3_bindings,
     max_homopolymer_run,
     primer_sequence_rejection_reason,
     reverse_complement,
@@ -200,6 +202,8 @@ def _gc_bounds(config: DesignConfig, stage: _RelaxationStage) -> tuple[float, fl
 def _safe_thermo(sequence: str, fn: Any, **kwargs: float) -> float:
     try:
         return float(fn(sequence, **kwargs))
+    except Primer3NotAvailableError:
+        raise
     except Exception:
         return math.inf
 
@@ -317,6 +321,8 @@ def _safe_thermo_pair(
         if end_only:
             return float(calc_end_stability_tm(sequence_a, sequence_b, **kwargs))
         return float(calc_heterodimer_tm(sequence_a, sequence_b, **kwargs))
+    except Primer3NotAvailableError:
+        raise
     except Exception:
         return math.inf
 
@@ -588,10 +594,9 @@ def _primer3_design_candidates(
 ) -> tuple[list[PrimerPairDesign], str]:
     if window.is_last and stage.allow_3prime_terminal_skip:
         return [], ""
-    try:
-        from primer3 import bindings
-    except Exception as exc:  # pragma: no cover - dependency setup is tested through CLI runs
-        return [], f"primer3_import_failed:{exc}"
+    # A missing primer3-py is fatal: without it every window would silently fall back to the
+    # slow manual search and produce nothing, so let Primer3NotAvailableError propagate.
+    bindings = load_primer3_bindings()
 
     target_length = len(target_sequence)
     region_start, region_end = _expanded_region(window, target_length, stage)

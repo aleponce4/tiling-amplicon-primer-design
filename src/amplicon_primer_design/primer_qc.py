@@ -72,12 +72,28 @@ def primer_sequence_rejection_reason(
     return None
 
 
-def _bindings():
+PRIMER3_MISSING_MESSAGE = (
+    "primer3-py is required for primer design and thermodynamic calculations, but it could not "
+    "be imported. Install it with 'pip install primer3-py' (or 'pip install -e .', or recreate "
+    "the conda environment from environment.yml) and rerun."
+)
+
+
+class Primer3NotAvailableError(RuntimeError):
+    """Raised when the primer3-py dependency cannot be imported."""
+
+
+def load_primer3_bindings():
+    """Import and return the primer3 bindings module, or fail with a clear message."""
     try:
         from primer3 import bindings
-    except Exception as exc:  # pragma: no cover - exercised only when dependency is absent
-        raise RuntimeError("primer3-py is required for thermodynamic primer calculations.") from exc
+    except ImportError as exc:  # pragma: no cover - exercised only when dependency is absent
+        raise Primer3NotAvailableError(PRIMER3_MISSING_MESSAGE) from exc
     return bindings
+
+
+def _bindings():
+    return load_primer3_bindings()
 
 
 def _chemistry_key(kwargs: dict[str, Any] | None = None) -> tuple[float, float, float, float, float]:
