@@ -406,14 +406,29 @@ def write_windows_preview(windows: list[AmpliconWindow], outdir: Path) -> Path:
     return path
 
 
-def write_bed(designs: list[PrimerPairDesign], outdir: Path) -> Path:
+def _bed_chrom_name(chrom: str) -> str:
+    """Return a BED-safe chromosome name.
+
+    BED is whitespace delimited, so any whitespace in a FASTA record id would
+    corrupt the file. Record ids normally have none, but concatenated inputs and
+    hand-edited FASTA headers can, so collapse whitespace to underscores.
+    """
+    name = "_".join(str(chrom).split())
+    if not name:
+        raise ValueError("BED chromosome name cannot be empty.")
+    return name
+
+
+def write_bed(designs: list[PrimerPairDesign], outdir: Path, *, chrom: str) -> Path:
+    """Write amplicon intervals as BED, using the input FASTA record id as chrom."""
+    chrom_name = _bed_chrom_name(chrom)
     path = tables_dir(outdir) / "amplicons.bed"
     with path.open("w", encoding="utf-8") as handle:
         for design in designs:
             handle.write(
                 "\t".join(
                     [
-                        "target",
+                        chrom_name,
                         str(design.amplicon_start),
                         str(design.amplicon_end),
                         design.amplicon_id,
@@ -432,6 +447,7 @@ def write_all_outputs(
     summary: CoverageSummary,
     config: DesignConfig,
     outdir: Path,
+    target_record_id: str,
     specificity_results: list[PrimerSpecificityResult] | None = None,
     pooling_result: PoolingResult | None = None,
     guide_primer_checks: list[GuidePrimerCheck] | None = None,
@@ -454,4 +470,4 @@ def write_all_outputs(
         )
     write_settings_used(config, designs, outdir)
     if config.bed_output:
-        write_bed(designs, outdir)
+        write_bed(designs, outdir, chrom=target_record_id)

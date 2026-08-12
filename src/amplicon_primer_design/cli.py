@@ -278,7 +278,7 @@ def run_pipeline(config: DesignConfig, *, verbose: bool = False) -> int:
                 )
                 for window in windows
             ]
-            write_bed(preview_designs, config.outdir)
+            write_bed(preview_designs, config.outdir, chrom=target.record_id)
         return 0
 
     designs: list[PrimerPairDesign] = []
@@ -356,6 +356,7 @@ def run_pipeline(config: DesignConfig, *, verbose: bool = False) -> int:
         summary=summary,
         config=config,
         outdir=config.outdir,
+        target_record_id=target.record_id,
         specificity_results=final_validation.specificity_results,
         pooling_result=pooling_result,
         guide_primer_checks=guide_primer_checks,
